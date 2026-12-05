@@ -15,8 +15,7 @@
 - [Our Work](https://laveesho.com/work)
 - [About](https://laveesho.com/about)
 - [Pricing](https://laveesho.com/pricing)
-- [Insights](https://laveesho.com/insights)
-- [Blog](https://laveesho.com/blog)
+- [Insights (blog)](https://laveesho.com/blog)
 - [Contact](https://laveesho.com/contact)
 - [Privacy](https://laveesho.com/privacy)
 
