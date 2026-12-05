@@ -8,7 +8,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT = path.resolve(here, '..', '..');
 export const POSTS_FILE = path.join(ROOT, 'blog', 'posts.json');
 const SITE = 'https://laveesho.com';
-const OG_DEFAULT = `${SITE}/assets/og-blog.jpg`;
+const OG_DEFAULT = `${SITE}/assets/og/skyline.jpg`;
 const AUTHOR = { name: 'Mohammad Aquib', title: 'Founder & CEO, Laveesho', url: `${SITE}/about` };
 const STATIC_PAGES = [
   ['/', 'Home'], ['/solutions', 'Solutions'], ['/solutions/ai-websites', 'AI Websites'], ['/solutions/software-development', 'Software Development'], ['/solutions/ai-video-production', 'AI Video Production'], ['/solutions/ai-automation', 'AI Automation'], ['/solutions/digital-growth', 'Digital Growth'], ['/solutions/it-solutions', 'IT Solutions'],
@@ -250,6 +250,7 @@ export function renderLlms(posts) {
 
 > Laveesho is an AI-powered digital and technology solutions company in The Citadel Tower, Business Bay, Dubai. Solutions: AI websites, software and app development, AI video production, AI automation, digital growth (social media, SEO, ads) and IT solutions. Contact: business@laveesho.com, +971 50 394 0721.
 
+${SHELL.llms || ''}
 ## Pages
 ${STATIC_PAGES.map(([p, n]) => `- [${n}](${SITE}${p})`).join('\n')}
 

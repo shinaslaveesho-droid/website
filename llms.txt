@@ -2,6 +2,21 @@
 
 > Laveesho is an AI-powered digital and technology solutions company in The Citadel Tower, Business Bay, Dubai. Solutions: AI websites, software and app development, AI video production, AI automation, digital growth (social media, SEO, ads) and IT solutions. Contact: business@laveesho.com, +971 50 394 0721.
 
+## Key facts
+- Company: Laveesho (legal name Laveesho L.L.C-FZ), an AI-powered digital and technology solutions company.
+- Location: The Citadel Tower, Marasi Drive, Business Bay, Dubai, United Arab Emirates.
+- Contact: business@laveesho.com, +971 50 394 0721 (phone and WhatsApp), project form at https://laveesho.com/contact.
+- Pricing: every project is quoted in writing after the scope is agreed; hosting, domains, licences, advertising spend and taxes are listed separately.
+- Agreed in writing before work starts: scope, timeline, number of revisions, payment milestones and support terms.
+
+## Solutions
+- [AI Website Development](https://laveesho.com/solutions/ai-websites): We design and build websites that explain what you do, answer questions as they come in and turn visits into enquiries, bookings and orders. Includes: Business and corporate websites, E-commerce stores, Landing pages, Booking websites, Chatbot integration, AI-enabled features, Redesigns, Ongoing maintenance.
+- [Apps & Software Development](https://laveesho.com/solutions/software-development): From a first working version to a platform your whole company runs on, we plan, design and build software around how you actually operate. Includes: Android and iOS applications, Web applications, SaaS platforms, CRM systems, Admin dashboards, E-commerce systems, Custom business software.
+- [AI Creative Studio](https://laveesho.com/solutions/ai-video-production): We write, direct and finish films using AI production. You get the craft of a commercial shoot with far fewer locations, crews and shoot days to organise. Includes: AI commercial advertisements, Product videos, Spokesperson videos, Cinematic brand films, Social reels, AI product photography, Video editing, Motion graphics.
+- [AI Automation](https://laveesho.com/solutions/ai-automation): We find the tasks your team repeats every day, then connect the tools and AI that can do them, with clear points where a person decides. Includes: WhatsApp automation, AI customer support, Voice agents, Lead qualification, CRM automation, Workflow automation, System integrations.
+- [Digital Growth](https://laveesho.com/solutions/digital-growth): Advertising, search and content planned as one programme, so people find you on Google, in AI assistants and on social, then have a reason to get in touch. Includes: Meta and Google advertising, SEO and local SEO, Generative engine optimisation, Social media management, Content strategy, Lead generation, Branding.
+- [IT Solutions](https://laveesho.com/solutions/it-solutions): We plan, connect and look after the systems your company depends on, so your websites, software and teams have a stable base to grow on. Includes: Cloud services, APIs, IT consulting, Systems integration, Maintenance, Security assessments, Infrastructure support.
+
 ## Pages
 - [Home](https://laveesho.com/)
 - [Solutions](https://laveesho.com/solutions)
