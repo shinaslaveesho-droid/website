@@ -11,7 +11,8 @@ const SITE = 'https://laveesho.com';
 const OG_DEFAULT = `${SITE}/assets/og-blog.jpg`;
 const AUTHOR = { name: 'Mohammad Aquib', title: 'Founder & CEO, Laveesho', url: `${SITE}/about` };
 const STATIC_PAGES = [
-  ['/', 'Home'], ['/services', 'Services'], ['/about', 'About'], ['/pricing', 'Pricing'], ['/blog', 'Blog'], ['/contact', 'Contact'], ['/privacy', 'Privacy']
+  ['/', 'Home'], ['/solutions', 'Solutions'], ['/solutions/ai-websites', 'AI Websites'], ['/solutions/software-development', 'Software Development'], ['/solutions/ai-video-production', 'AI Video Production'], ['/solutions/ai-automation', 'AI Automation'], ['/solutions/digital-growth', 'Digital Growth'], ['/solutions/it-solutions', 'IT Solutions'],
+  ['/industries', 'Industries'], ['/work', 'Our Work'], ['/about', 'About'], ['/pricing', 'Pricing'], ['/insights', 'Insights'], ['/blog', 'Blog'], ['/contact', 'Contact'], ['/privacy', 'Privacy']
 ];
 const CAT_COLOURS = {
   'AI tools': ['#4A1FD1', '#F5EEDC'], 'SEO': ['#2F55F0', '#F5EEDC'], 'AEO & GEO': ['#BF0D65', '#F5EEDC'], 'Social media': ['#D94FC4', '#0A0B22'],
@@ -471,7 +472,7 @@ ${blog.join('\n')}
 export function renderLlms(posts) {
   return `# Laveesho
 
-> Laveesho is a creative branding and digital marketing agency in The Citadel Tower, Business Bay, Dubai. Services: brand identity, social media, SEO and AI-search readiness, paid ads, websites and apps, video and motion. Monthly packages. Contact: business@laveesho.com, +971 50 394 0721.
+> Laveesho is an AI-powered digital and technology solutions company in The Citadel Tower, Business Bay, Dubai. Solutions: AI websites, software and app development, AI video production, AI automation, digital growth (social media, SEO, ads) and IT solutions. Contact: business@laveesho.com, +971 50 394 0721.
 
 ## Pages
 ${STATIC_PAGES.map(([p, n]) => `- [${n}](${SITE}${p})`).join('\n')}
