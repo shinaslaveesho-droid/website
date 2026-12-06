@@ -929,6 +929,12 @@ body.pgo .scene,body.pgo .hud,body.pgo .fl-g .co,body.pgo .fl-g .ret,body.pgo .f
   .mn-f{flex-direction:row;gap:calc(6px*var(--z,1)) calc(26px*var(--z,1));margin-top:calc(12px*var(--z,1))}
 }
 
+/* a visit straight to a page's own address: the page is in the document already, so no loading intro */
+html.direct #intro{display:none!important}
+html.dbg .cam{background:var(--dbg) center/cover no-repeat}
+html.dwait #cv{opacity:0}
+html.direct #cv{transition:opacity .5s linear}
+
 </style>
 <noscript><style>#intro{display:none}html.lock{overflow:auto}#journey{height:auto}.scene[data-s="0"]{visibility:visible;opacity:1}.scene[data-s="0"] .rise{transform:none;opacity:1}</style></noscript>
 </head>
@@ -1109,7 +1115,7 @@ body.pgo .scene,body.pgo .hud,body.pgo .fl-g .co,body.pgo .fl-g .ret,body.pgo .f
   </section>
 
   <footer class="ft">
-    <nav class="ft-n mono" aria-label="Pages"><a href="#solutions" data-snd>Solutions</a><a href="#industries" data-snd>Industries</a><a href="#work" data-snd>Work</a><a href="#about" data-snd>About</a><a href="#contact" data-snd>Contact</a></nav>
+    <nav class="ft-n mono" aria-label="Pages"><a href="/solutions" data-snd>Solutions</a><a href="/industries" data-snd>Industries</a><a href="/work" data-snd>Work</a><a href="/about" data-snd>About</a><a href="/contact" data-snd>Contact</a></nav>
     <img src="/world/logo.webp" width="540" height="123" alt="Laveesho">
     <p class="mono"><a href="mailto:business@laveesho.com">business@laveesho.com</a><br><a href="tel:+971503940721">+971 50 394 0721</a></p>
     <p class="mono">The Citadel Tower, Marasi Drive<br>Business Bay, Dubai, UAE</p>
@@ -1207,8 +1213,10 @@ const SAY = $('#say').getAttribute('aria-label');
 const HOLD = [0, 192, 384, 576, 768, 960, 1152];
 const OFF = [0, 193, 385, 577, 769, 961];
 const LAST = 1152;
-const HL = PH ? [.9, .9, 3.4, 3.4, 2.5, 4.1, 2.9] : [.9, .9, 1.5, 1.5, 2.5, 4.1, 2.9];
-const CL = [1.7, 1.5, 1.6, 1.6, 1.6, 1.6];
+// The hero and the storm have no steps to read through, so they rest only briefly: the first scroll already starts the descent
+// (they were .9 of a screen each, and the hero took a whole screen of scrolling before it began to leave).
+const HL = PH ? [.18, .5, 3.4, 3.4, 2.5, 4.1, 2.9] : [.18, .5, 1.5, 1.5, 2.5, 4.1, 2.9];
+const CL = [1.2, 1.15, 1.6, 1.6, 1.6, 1.6];
 const SEG = [];
 for (let i = 0; i < 7; i++) { SEG.push({ h: i, len: HL[i] }); if (i < 6) SEG.push({ c: i, len: CL[i] }); }
 let TOTAL = 0; for (const s of SEG) { s.s = TOTAL; TOTAL += s.len; s.e = TOTAL; }
@@ -2019,7 +2027,7 @@ function tick(now) {
 
   if (!entered) return;
   for (let i = 0; i < 7; i++) {
-    const h = holdSeg(i), pre = i === 1 ? .62 : i === 2 ? -.1 : .14;   // the surface's own words wait until the viewfinder opens
+    const h = holdSeg(i), pre = i === 1 ? .44 : i === 2 ? -.1 : .14;   // the surface's own words wait until the viewfinder opens
     const on = (i === 0 || t > h.s - pre) && (i === 6 || t < h.e + .09);
     if (on !== onState[i]) { onState[i] = on; scenes[i].classList.toggle('on', on); sceneFx(scenes[i], on); }
   }
@@ -2036,7 +2044,7 @@ function tick(now) {
   }
   if (onState[5]) workTick(hs === 5 ? u : (t < holdSeg(5).s ? 0 : 1));
   // the promise types out as you fall into the storm
-  const h1 = holdSeg(1), fr = RM ? (onState[1] ? 1 : 0) : clamp((t - (h1.s - .55)) / (.55 + h1.len * .45));
+  const h1 = holdSeg(1), fr = RM ? (onState[1] ? 1 : 0) : clamp((t - (h1.s - .33)) / (.33 + h1.len * .45));
   const n = Math.round(fr * SAY.length);
   if (n !== sayN) { if (n > sayN && n < SAY.length) scr(.09, .45); sayN = n; sayT.textContent = SAY.slice(0, n); sayS.textContent = n > 0 && n < SAY.length ? GL[(Math.random() * GL.length) | 0] : ''; }
   railM.style.top = (t / TOTAL * 100) + '%';
@@ -2184,6 +2192,18 @@ const FILMS = [{"id":"invisible","n":"Invisible","spec":"Brand film. 70 seconds,
 const bar = $('#bar'), pg = $('#pg'), pgIn = $('#pgIn'), mn = $('#mn'), mnB = $('#mnuB'), mnLab = $('#mnuL'), mnL = $('#mnL');
 const dw = $('#dw'), dwIn = $('#dwIn'), pvw = $('#pvw'), afterEl = $('.after');
 const HOME_T = document.title;
+/* ---------- addresses: the preview keeps its pages behind #names; the live site gives each page its own address ---------- */
+const PATHM = /*ROUTE*/true;                                                                    // tools/make_live.py turns this on
+const TITLES = {"": "Laveesho | AI Technology and Digital Solutions Company in Dubai", "solutions": "AI, Software and Digital Solutions in Dubai | Laveesho", "industries": "Digital and AI Solutions by Industry in Dubai | Laveesho", "work": "Our Work: Websites, Apps and AI Films | Laveesho", "about": "About Laveesho | AI Technology Company in Dubai", "contact": "Contact Laveesho | Start a Project in Dubai", "solution-websites": "AI Website Development in Dubai | Laveesho", "solution-software": "App and Software Development in Dubai | Laveesho", "solution-creative": "AI Video Production and Creative Studio in Dubai | Laveesho", "solution-automation": "AI Automation and WhatsApp Assistants in Dubai | Laveesho", "solution-growth": "Digital Marketing, SEO and GEO in Dubai | Laveesho", "solution-it": "IT Solutions and Support in Dubai | Laveesho"};                                                                     // the live pages' own titles, by page name
+const SLUG = { websites: 'ai-websites', software: 'software-development', creative: 'ai-video-production', automation: 'ai-automation', growth: 'digital-growth', it: 'it-solutions' };
+const pathOf = h => !h ? '/' : h.startsWith('solution-') ? '/solutions/' + SLUG[h.slice(9)] : h.startsWith('industries-') ? '/industries#' + h.slice(11) : '/' + h;
+const isPage = h => !!(PAGES[h] || h.startsWith('solution-') && solBy[h.slice(9)] || h.startsWith('industries-'));
+function nameOf(path) {                                                                          // '' is the home page, null is a page that is not part of the journey (blog, privacy, login)
+  const q = path.replace(/\/index\.html$|\.html$/, '').replace(/\/+$/, ''); if (!q) return '';
+  const m = /^\/solutions\/([\w-]+)$/.exec(q); if (m) { const id = Object.keys(SLUG).find(k => SLUG[k] === m[1]); return id ? 'solution-' + id : null; }
+  return PAGES[q.slice(1)] ? q.slice(1) : null;
+}
+const lkP = s => PATHM ? s.replace(/href="#([a-z][\w-]*)"/g, (m, h) => isPage(h) ? `href="${pathOf(h)}"` : m) : s;      // #work → /work in everything the pages draw
 const waL = t => 'https://wa.me/971503940721?text=' + encodeURIComponent(t);
 const solBy = Object.fromEntries(SOL.map(s => [s.id, s])), pcBy = Object.fromEntries(PIECES.map(x => [x.id, x]));
 const FILM_IMG = { invisible: 'night', call: 'creative', impression: 'impression', perfume: 'perfume' };
@@ -2519,7 +2539,7 @@ pg.addEventListener('scroll', hidePv, { passive: true });
 
 /* ---------- menu ---------- */
 const MENU = [['', 'Home', '// 01_ORBIT   The descent'], ['solutions', 'Solutions', '// 03_SURFACE   ' + SCENES[2][1]], ['industries', 'Industries', '// 04_NODES   ' + SCENES[3][1]], ['work', 'Work', '// 06_CORE   ' + SCENES[5][1]], ['about', 'About', '// 07_CHIP   How we work'], ['contact', 'Contact', '// 01_ORBIT   Start a project']];
-mnL.innerHTML = MENU.map(([r, n, tag]) => `<li><a class="mn-a" href="#${r}" data-r="${r}"${r ? '' : ' data-home'} aria-label="${n}" data-snd><span class="mn-n">${n}</span><span class="mn-t mono" aria-hidden="true">${tag}</span></a></li>`).join('');
+mnL.innerHTML = lkP(MENU.map(([r, n, tag]) => `<li><a class="mn-a" href="#${r}" data-r="${r}"${r ? '' : ' data-home'} aria-label="${n}" data-snd><span class="mn-n">${n}</span><span class="mn-t mono" aria-hidden="true">${tag}</span></a></li>`).join(''));
 const mnA = $$('.mn-a', mn), mnN = mnA.map(a => $('.mn-n', a));
 let menuOpen = false, cur = null, backY = 0, swId = 0;
 function syncInert() { journey.inert = afterEl.inert = menuOpen || !!cur; pg.inert = menuOpen || !cur; dw.inert = menuOpen; mn.inert = !menuOpen; }
@@ -2547,6 +2567,10 @@ addEventListener('keydown', e => {
 
 /* ---------- router ---------- */
 function parse() {
+  if (PATHM) {
+    const n = nameOf(location.pathname); if (!n) return [null, null];
+    return n === 'industries' && location.hash.length > 1 ? ['industries', 'ind-' + location.hash.slice(1)] : [n, null];
+  }
   let h = ''; try { h = decodeURIComponent(location.hash.replace(/^#/, '')); } catch (e) {}
   if (PAGES[h]) return [h, null];
   if (h.startsWith('solution-') && solBy[h.slice(9)]) return [h, null];
@@ -2556,30 +2580,45 @@ function parse() {
 const pageOf = name => PAGES[name] || (s => ({ scene: 2, title: s.n, html: () => solPage(s) }))(solBy[name.slice(9)]);
 const goalOf = i => { const h = holdSeg(i); return Math.min(h.s + h.len * .09, tLimit()); };
 function undip(my) { const t0 = performance.now(); (function wait(now) { if (my !== swId) return; if (drawn >= 0 && Math.abs(drawn - curG) <= 2 || now - t0 > 1400) stage.classList.remove('dip'); else requestAnimationFrame(wait); })(t0); }
-function openPage(name, anchor) {
+function openPage(name, anchor, now) {                                                             // now: a visitor landed on the page's own address, so it is already on screen
   const p = pageOf(name), first = !cur, my = ++swId;
-  if (first) backY = scrollY;
+  if (first) backY = now ? 0 : scrollY;
   cur = name; hidePv();
   document.body.classList.add('pgo'); document.documentElement.classList.add('lock'); syncInert(); markNav();
-  pg.classList.add('sw'); stage.classList.add('dip');
-  play('step', .42);
-  setTimeout(() => {
+  stage.classList.add('dip');
+  if (!now) { dShow(true); pg.classList.add('sw'); play('step', .42); }
+  const go = () => {
     if (my !== swId) return;
     const g = goalOf(p.scene); pinT = g; t = tT = g; scrollTo(0, g * H);
-    pgIn.innerHTML = p.html(); pg.scrollTop = 0; document.title = p.title + ' | Laveesho';
+    pgIn.innerHTML = lkP(p.html()); pg.scrollTop = 0; document.title = TITLES[name] || p.title + ' | Laveesho';
     wire(); pg.classList.remove('sw'); undip(my);
     if (anchor) { const e = document.getElementById(anchor); if (e) e.scrollIntoView(); }
-    pgIn.focus({ preventScroll: true });
-  }, 340);
+    if (!now) pgIn.focus({ preventScroll: true });
+  };
+  if (now) go(); else setTimeout(go, 340);
 }
+// a page opened before its part of the film had arrived (a visit straight to its address): the picture moves there once it has
+const dRoot = document.documentElement;
+function dShow(now) {                                                                            // the still that stood in for the film on a direct visit gives way to the film
+  if (!dRoot.classList.contains('dbg')) return;
+  dRoot.classList.remove('dwait'); if (now) dRoot.classList.remove('dbg'); else setTimeout(() => dRoot.classList.remove('dbg'), 700);
+}
+setInterval(() => {
+  if (!cur || pinT == null) { dShow(true); return; }
+  const h = holdSeg(pageOf(cur).scene), full = h.s + h.len * .09;
+  if (pinT > full - .0005) { if (drawn >= 0 && Math.abs(drawn - curG) <= 2) dShow(); return; }
+  if (tLimit() < full) return;
+  const my = swId; stage.classList.add('dip');
+  setTimeout(() => { if (my !== swId || !cur) return; pinT = full; t = tT = full; scrollTo(0, full * H); undip(my); }, 340);
+}, 700);
 function closePage(toY) {
-  const my = ++swId; cur = null; hidePv(); markNav();
+  const my = ++swId; cur = null; hidePv(); markNav(); dShow(true);
   pg.classList.add('sw'); stage.classList.add('dip'); quietUntil = performance.now() + 900;
   setTimeout(() => {
     if (my !== swId) return;
     document.body.classList.remove('pgo'); document.documentElement.classList.remove('lock'); syncInert();
     const y = toY != null ? toY : backY; pinT = null; scrollTo(0, y); t = tT = Math.min(clamp(y / H, 0, TOTAL), tLimit());
-    pgIn.innerHTML = ''; pg.classList.remove('sw'); document.title = HOME_T; undip(my);
+    pgIn.innerHTML = ''; pg.classList.remove('sw'); document.title = TITLES[''] || HOME_T; undip(my);
   }, 340);
 }
 function route() {
@@ -2591,7 +2630,23 @@ function route() {
   openPage(name, anchor);
 }
 addEventListener('hashchange', route);
-function setHash(h) { try { if (location.hash.replace(/^#/, '') !== h) location.hash = h; } catch (e) {} }
+if (PATHM) {
+  addEventListener('popstate', route);
+  // links to the journey's own pages change the address without loading a new document
+  document.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || a.target === '_blank' || a.origin !== location.origin || (a.getAttribute('href') || '#')[0] === '#' || a.dataset.home != null || a.dataset.go != null) return;
+    const n = nameOf(a.pathname); if (n == null) return;
+    e.preventDefault(); setHash(n === 'industries' && a.hash.length > 1 ? 'industries-' + a.hash.slice(1) : n);
+  });
+  const fix = () => $$('a[href^="#"]').forEach(a => { const v = lkP(`href="${a.getAttribute('href')}"`).slice(6, -1); if (v[0] !== '#') a.setAttribute('href', v); });
+  fix(); setTimeout(fix, 0);
+}
+function setHash(h) {
+  if (PATHM) { const to = pathOf(h); if (location.pathname + location.hash !== to && (to.includes('#') || location.pathname !== to)) history.pushState(null, '', to); route(); return; }
+  try { if (location.hash.replace(/^#/, '') !== h) location.hash = h; } catch (e) {}
+}
 
 // clicks: remember what a link wants to pre-fill, and send "home" links back to the journey
 document.addEventListener('click', e => {
@@ -2624,8 +2679,10 @@ let pastNow = false;
 addEventListener('scroll', () => { const p = scrollY > (TOTAL + .55) * H; if (p !== pastNow) { pastNow = p; document.body.classList.toggle('past', p); } }, { passive: true });
 
 // a link straight to a page (#work) opens it once the visitor has entered
-if (parse()[0]) { const iv = setInterval(() => { if (!entered) return; clearInterval(iv); setTimeout(route, RM ? 200 : 1500); }, 200); }
-window.__lv.page = () => cur;
+const DIRECT = PATHM && !!parse()[0];
+if (DIRECT) { enter(false); const [n, a] = parse(); openPage(n, a, true); }                      // the page's own address: no intro, no gate
+else if (parse()[0]) { const iv = setInterval(() => { if (!entered) return; clearInterval(iv); setTimeout(route, RM ? 200 : 1500); }, 200); }
+window.__lv.page = () => cur; window.__lv.html = n => lkP(pageOf(n).html()); window.__lv.names = () => Object.keys(PAGES).concat(SOL.map(s => 'solution-' + s.id));
 
 })();
 </script>
