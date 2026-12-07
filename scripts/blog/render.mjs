@@ -50,8 +50,9 @@ export function uniqueSlug(base, posts) {
 }
 
 // ---------- shared chrome ----------
-// Header, footer, styles and scripts come from the main site's build (laveesho-tech-site, `node src/build.mjs`),
-// copied here as shell.json, so the blog always matches the rest of laveesho.com.
+// The top bar, menu, closing call, footer, styles and script come from the main site's build
+// (laveesho-tech-site/work/journey/world, `python3 tools/make_docs.py`), written here as shell.json, so the blog always
+// matches the rest of laveesho.com. The class names below are styled by /world/d/doc.css.
 const SHELL = JSON.parse(fs.readFileSync(path.join(here, 'shell.json'), 'utf8'));
 
 function head({ title, description, url, image = OG_DEFAULT, jsonld, published, modified, type = 'website' }) {
@@ -63,7 +64,7 @@ function head({ title, description, url, image = OG_DEFAULT, jsonld, published, 
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(url)}">
-<meta name="theme-color" content="#080B13">
+<meta name="theme-color" content="#000000">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="Laveesho">
@@ -85,21 +86,20 @@ ${SHELL.head}
 </head>`;
 }
 
-const page = (main, key) => `
-<body>
-${SHELL.header}
-<main id="main" data-page="${key}">${main}</main>
-${SHELL.footer}
+const page = (main, key, seed = '') => `
+<body>${SHELL.header}
+<main id="main" data-page="${key}">${main}
+${SHELL.closing.replace('{{seed}}', esc(seed))}
+</div>
+</main>${SHELL.footer}
 </body>
 </html>
 `;
 
 function card(p, feat = false) {
   return `<a class="bl-card${feat ? ' feat' : ''}" href="/blog/${esc(p.slug)}">
-<span class="bl-cat">${esc(p.category)}</span>
-<strong>${esc(p.title)}</strong>
-<p>${esc(p.excerpt)}</p>
-<span class="bl-d"><time datetime="${p.date}">${fmtDate(p.date)}</time>, ${p.readingMinutes} min read</span>
+<span class="bl-m mono"><span class="bl-cat">${esc(p.category)}</span><span class="bl-d"><time datetime="${p.date}">${fmtDate(p.date)}</time></span><span>${p.readingMinutes} min read</span></span>
+<span class="bl-t"><strong>${esc(p.title)}</strong><span class="bl-x">${esc(p.excerpt)}</span></span>
 </a>`;
 }
 
@@ -134,13 +134,14 @@ export function renderPost(post, posts) {
   };
   const shareText = encodeURIComponent(post.title);
   const main = `
-<section class="wrap bl-top">
-<p class="crumb"><a href="/blog">Insights</a><span class="bl-cat">${esc(post.category)}</span></p>
-<h1 class="bl-h1">${esc(post.title)}</h1>
-<p class="lead">${esc(post.excerpt)}</p>
-<p class="bl-meta"><span>By <a href="/about">${AUTHOR.name}</a>, ${esc(AUTHOR.title)}</span><span><time datetime="${post.date}">${fmtDate(post.date)}</time>${post.updated && post.updated !== post.date ? `, updated <time datetime="${post.updated}">${fmtDate(post.updated)}</time>` : ''}</span><span>${post.readingMinutes} min read</span></p>
-</section>
-<div class="wrap bl-body">
+<header class="pv-hero"><div class="pv-copy">
+<p class="pv-k mono"><span>// 04_NODES</span><a href="/blog">Insights</a><span>${esc(post.category)}</span></p>
+<h1 class="bl-h1" data-io data-d="240">${esc(post.title)}</h1>
+<p class="lead" data-ios data-d="800">${esc(post.excerpt)}</p>
+<p class="bl-meta mono"><span>By <a href="/about">${AUTHOR.name}</a>, ${esc(AUTHOR.title)}</span><span><time datetime="${post.date}">${fmtDate(post.date)}</time>${post.updated && post.updated !== post.date ? `, updated <time datetime="${post.updated}">${fmtDate(post.updated)}</time>` : ''}</span><span>${post.readingMinutes} min read</span></p>
+</div></header>
+<div class="pv-body">
+<div class="bl-body">
 <nav class="bl-toc" aria-label="On this page">
 <details>
 <summary>On this page</summary>
@@ -149,7 +150,7 @@ ${post.sections.map((s, i) => `<li><a href="#${ids[i]}">${esc(s.heading)}</a></l
 <li><a href="#faq">Questions people ask</a></li>
 </ol>
 </details>
-<script>if (matchMedia('(min-width:1040px)').matches) document.currentScript.previousElementSibling.open = true;</script>
+<script>if (matchMedia('(min-width:1024px)').matches) document.currentScript.previousElementSibling.open = true;</script>
 </nav>
 <article class="bl-art">
 <section class="bl-qa" aria-labelledby="qa-h"><h2 id="qa-h">Quick answer</h2><p>${esc(post.quickAnswer)}</p></section>
@@ -166,16 +167,11 @@ ${(post.tags || []).length ? `<ul class="bl-tags" aria-label="Topics">${post.tag
 <a href="https://wa.me/?text=${shareText}%20${encodeURIComponent(url)}" rel="noopener" target="_blank">Share on WhatsApp</a>
 <a href="https://x.com/intent/tweet?text=${shareText}&amp;url=${encodeURIComponent(url)}" rel="noopener" target="_blank">Share on X</a>
 </p>
-<div class="bl-author"><b>${AUTHOR.name}</b>Founder & CEO of Laveesho, an AI-powered digital and technology solutions company in Business Bay, Dubai. He writes here about what is changing in AI, search and marketing for businesses in the UAE.</div>
-<section class="bl-cta" aria-labelledby="cta-h">
-<h2 id="cta-h">Have a project in mind?</h2>
-<p>Tell us what you need. We reply with a plan and a written quote.</p>
-<a class="btn" data-seed="${esc(`I read your article "${post.title}". `)}" href="/contact">Start a Project</a>
-</section>
+<div class="bl-author"><b>${AUTHOR.name}</b>Founder &amp; CEO of Laveesho, an AI-powered digital and technology solutions company in Business Bay, Dubai. He writes here about what is changing in AI, search and marketing for businesses in the UAE.</div>
 </article>
 </div>
-${related.length ? `<section class="wrap bl-more" aria-labelledby="more-h"><h2 id="more-h" class="h-lg">Keep reading</h2><div class="bl-grid">${related.map(p => card(p)).join('\n')}</div></section>` : ''}`;
-  return head({ title: `${post.title} | Laveesho`, description: post.metaDescription, url, image, jsonld, published: post.date, modified: post.updated || post.date, type: 'article' }) + page(main, 'blog');
+${related.length ? `<section class="ps bl-more" aria-labelledby="more-h"><h2 id="more-h" class="h3x" data-io>Keep reading</h2><div class="bl-grid">${related.map(p => card(p)).join('\n')}</div></section>` : ''}`;
+  return head({ title: `${post.title} | Laveesho`, description: post.metaDescription, url, image, jsonld, published: post.date, modified: post.updated || post.date, type: 'article' }) + page(main, 'blog', `I read your article "${post.title}". `);
 }
 
 export function renderIndex(posts) {
@@ -194,13 +190,15 @@ export function renderIndex(posts) {
     ]
   };
   const main = `
-<section class="wrap bl-top">
-<h1 class="h-hero">Insights</h1>
-<p class="lead">AI tools, search and social platform changes, and what they mean for businesses in Dubai and the UAE. Written by the Laveesho team.</p>
-<p class="bl-meta"><a href="/blog/feed.xml">Follow by RSS</a></p>
-</section>
-<section class="wrap bl-list" aria-label="Articles">
-${first ? card(first, true) : '<p class="lead">The first article is on its way.</p>'}
+<header class="pv-hero"><div class="pv-copy">
+<p class="pv-k mono"><span>// 04_NODES</span><span>Insights</span></p>
+<h1 class="ttl pv-h" data-io data-d="240">Insights</h1>
+<p class="lead" data-ios data-d="600">AI tools, search and social platform changes, and what they mean for businesses in Dubai and the UAE. Written by the Laveesho team.</p>
+<p class="acts"><a class="txt mono" href="/blog/feed.xml">Follow by RSS</a></p>
+</div></header>
+<div class="pv-body">
+<section class="ps bl-list" aria-label="Articles">
+${first ? card(first, true) : '<p class="lead bl-none">The first article is on its way.</p>'}
 ${rest.length ? `<div class="bl-grid">${rest.map(p => card(p)).join('\n')}</div>` : ''}
 </section>`;
   return head({ title: 'Insights: AI, Search and Marketing for Dubai Businesses | Laveesho', description: 'AI tools, search and social media changes explained for Dubai and UAE businesses. Practical articles from the Laveesho team.', url, jsonld }) + page(main, 'blog');
