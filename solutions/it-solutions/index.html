@@ -482,52 +482,13 @@ body.pgo .fl-g .eye{visibility:hidden}
 @media (max-height:519px){.iti{transform:translateY(-50%)}.ih{font-size:min(6.6vw,14.5vh)}.isub{margin-top:calc(8px*var(--z,1));max-width:none}.iti .igo{flex-direction:row;gap:calc(26px*var(--z,1));margin-top:calc(14px*var(--z,1));min-height:0}.ibt{padding:calc(13px*var(--z,1)) calc(26px*var(--z,1))}#intro>.ihp svg{display:none}#intro>.ihp{bottom:calc(10px*var(--z,1))}.ibt:focus-visible{outline-offset:calc(10px*var(--z,1))}.ibt:focus-visible::before{inset:calc(-8px*var(--z,1))}}
 @media (prefers-reduced-motion:reduce){.ish,.ilg,.iti>:not(.igo),#intro>.ihp,#intro::after{transition-duration:.01s!important;transition-delay:0s!important}#intro>.isl{animation:none!important}}
 
-/* ---------- lock-on (storm to surface): a marker holds the middle of the screen through the cloud, then a viewfinder closes round it.
-   Inside the frame the film is sharp; outside, a small soft copy with its colours pulled apart is laid over it. ---------- */
-.lk{position:absolute;inset:0;pointer-events:none;visibility:hidden;overflow:hidden}
-.lk-g{position:absolute;left:calc(-12px*var(--z,1));top:calc(-12px*var(--z,1));width:calc(100% + calc(24px*var(--z,1)));height:calc(100% + calc(24px*var(--z,1)));display:block;opacity:0}   /* a small picture, halved step by step before it is drawn, so stretched over the screen it is soft without a blur filter */
-.lk-f{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.lk-f path{fill:none;stroke:var(--lc,#fff)}
-.lk-f .cr{--lc:rgba(255,60,80,.62)}
-.lk-f .cb{--lc:rgba(60,170,255,.66)}   /* the lines drawn twice more (real paths, not <use>: Chrome fills a <use> clone black), a little to each side, in red and blue */
-.lk-f .f1{stroke-width:1.2;stroke-dasharray:1}
-.lk-f .f2{stroke-width:5}
-.lk-f .f3{stroke-width:1}
-.lk-f .f4{stroke-width:1.4}
-.lk-f .f5{fill:var(--lc,#fff);stroke:none}
-.lk-gr{position:absolute;left:0;top:0;opacity:0;background:linear-gradient(90deg,rgba(255,255,255,.55) 1px,transparent 1px) 50% 0/8.3333% 100%,linear-gradient(rgba(255,255,255,.55) 1px,transparent 1px) 0 50%/100% 12.5%;-webkit-mask-image:radial-gradient(closest-side,#000 0,rgba(0,0,0,.6) 34%,transparent 74%);mask-image:radial-gradient(closest-side,#000 0,rgba(0,0,0,.6) 34%,transparent 74%)}
-.lk.hit .lk-gr{animation:lkGr 1.4s ease-out both}
-@keyframes lkGr{0%{opacity:0;transform:scale(.35)}16%{opacity:.75}38%{opacity:.2}52%{opacity:.55}100%{opacity:0;transform:scale(1)}}
-.lk-t{position:absolute;left:0;top:0;margin:0;font:700 clamp(calc(26px*var(--z,1)),4.6vw,calc(76px*var(--z,1)))/.9 var(--display);letter-spacing:-.02em;text-transform:uppercase;color:#fff;white-space:nowrap;text-shadow:0 calc(2px*var(--z,1)) calc(30px*var(--z,1)) rgba(0,0,0,.55)}
-.lk-c{position:absolute;left:0;top:0;margin:0;font-size:clamp(calc(9px*var(--z,1)),.74vw,calc(12px*var(--z,1)));letter-spacing:.14em;text-transform:uppercase;color:#fff;white-space:pre;text-shadow:0 1px calc(12px*var(--z,1)) rgba(0,0,0,.8)}
-@media (prefers-reduced-motion:reduce){.lk.hit .lk-gr{animation:none}}
-
-/* a line of light scans down inside the frame while it is locked on */
-.lk-sc{position:absolute;left:0;top:0;overflow:hidden;opacity:0;transition:opacity .35s linear}
-.lk.hit .lk-sc{opacity:1}
-.lk-sc b{position:absolute;left:0;right:0;top:0;height:22%;background:linear-gradient(180deg,rgba(120,175,255,0) 0,rgba(120,175,255,.07) 70%,rgba(160,205,255,.2) 97%,rgba(235,244,255,.85) 100%);transform:translateY(-100%);animation:lkSc 2.6s cubic-bezier(.45,0,.55,1) infinite;animation-play-state:paused;will-change:transform}
-.lk.hit .lk-sc b{animation-play-state:running}
-@keyframes lkSc{0%{transform:translateY(-100%)}100%{transform:translateY(455%)}}
-@media (prefers-reduced-motion:reduce){.lk-sc{display:none}}
-
-/* ---------- the chip that rises in the storm and lands on the surface, its threads of light, and the grid that lights inside the frame ---------- */
+/* ---------- the chip that hangs in the storm, and its threads of light ---------- */
 .kc{position:absolute;inset:0;pointer-events:none;visibility:hidden;overflow:hidden}
 .kc-s{position:absolute;inset:0;width:100%;height:100%;display:block}
 .kc-p{position:absolute;left:0;top:0;width:calc(400px*var(--z,1));height:calc(400px*var(--z,1));margin:calc(-200px*var(--z,1)) 0 0 calc(-200px*var(--z,1));perspective:calc(1300px*var(--z,1));will-change:transform,opacity}
 .kc-h{position:absolute;inset:-48%;border-radius:50%;background:radial-gradient(closest-side,rgba(80,150,255,.34),rgba(60,110,255,.12) 46%,transparent 72%)}
 .kc-p img{position:absolute;inset:0;width:100%;height:100%;display:block;will-change:transform}   /* the face and, behind it, darker copies set back one after another: the plate's thickness. Each is turned on its own, because Safari does not keep a nested 3D stack apart */
-.kc-m{position:absolute;left:0;top:0;width:calc(32px*var(--z,1));height:calc(32px*var(--z,1));margin:calc(-16px*var(--z,1)) 0 0 calc(-16px*var(--z,1));display:block;opacity:0;will-change:transform,opacity}
-.lk-gd{position:absolute;left:0;top:0;opacity:0;display:block}
-.lk-gd canvas{width:100%;height:100%;display:block;opacity:0;-webkit-clip-path:circle(0 at 50% 50%);clip-path:circle(0 at 50% 50%)}
-.lk.hit .lk-gd canvas{animation:lkGd 1.5s cubic-bezier(.2,.7,.2,1) both,lkGd2 2.2s ease-in-out 1.5s infinite alternate}
-@keyframes lkGd{0%{opacity:0;-webkit-clip-path:circle(0 at 50% 50%);clip-path:circle(0 at 50% 50%)}10%{opacity:1}100%{opacity:.92;-webkit-clip-path:circle(82% at 50% 50%);clip-path:circle(82% at 50% 50%)}}
-@keyframes lkGd2{0%{opacity:.92}100%{opacity:.6}}
-.kcm .lk-gr{display:none}
-.lk-rp{position:absolute;left:0;top:0;width:calc(40px*var(--z,1));height:calc(40px*var(--z,1));margin:calc(-20px*var(--z,1)) 0 0 calc(-20px*var(--z,1));border:calc(1.5px*var(--z,1)) solid rgba(220,235,255,.95);transform:rotate(45deg) scale(.5);opacity:0}   /* one ring thrown out from the chip as it touches down */
-.lk.hit .lk-rp{animation:lkRp 1.2s cubic-bezier(.2,.7,.2,1) both}
-@keyframes lkRp{0%{opacity:.95;transform:rotate(45deg) scale(.5)}100%{opacity:0;transform:rotate(45deg) scale(8)}}
 .kcm .scene[data-s="1"] .say{text-shadow:0 1px calc(22px*var(--z,1)) rgba(0,0,0,.85),0 0 calc(4px*var(--z,1)) rgba(0,0,0,.6)}
-@media (prefers-reduced-motion:reduce){.lk.hit .lk-gd canvas{animation:none;opacity:.85;-webkit-clip-path:none;clip-path:none}.lk.hit .lk-rp{animation:none}}
 
 /* ---------- hero: the layout the title screen had (Build 22). The title screen itself is gone: the loader opens onto this ---------- */
 .scene.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 72% 62% at 50% 50%,rgba(0,0,0,.56),rgba(0,0,0,.36) 62%,rgba(0,0,0,.26))}
@@ -1054,7 +1015,6 @@ html.direct #cv{transition:opacity .5s linear}
       </div>
     </div></div>
     <div class="scrim-v"></div>
-    <div class="lk" id="lk" aria-hidden="true"><canvas class="lk-g" id="lkG" width="240" height="136"></canvas><i class="lk-gr" id="lkGr"></i><i class="lk-sc" id="lkSc"><b></b></i><svg class="lk-f" id="lkF"><g class="cr" transform="translate(1.7 0)"><path class="f1" pathLength="1" fill="none"/><path class="f2" fill="none"/><path class="f3" fill="none"/><path class="f4" fill="none"/><path class="f5"/></g><g class="cb" transform="translate(-1.7 0)"><path class="f1" pathLength="1" fill="none"/><path class="f2" fill="none"/><path class="f3" fill="none"/><path class="f4" fill="none"/><path class="f5"/></g><g><path class="f1" pathLength="1" fill="none"/><path class="f2" fill="none"/><path class="f3" fill="none"/><path class="f4" fill="none"/><path class="f5"/></g></svg><p class="lk-t" id="lkT">The Surface</p><p class="lk-c mono" id="lkC">Locked on   03 / 07</p></div>
 
     <section class="scene hero" data-s="0" aria-labelledby="h0">
       <div class="hx">
@@ -1250,26 +1210,19 @@ const STEP_A = .13;        // share of a stepped scene spent on its title before
 const SAY = $('#say').getAttribute('aria-label');
 
 /* ---------- timeline (lengths in screens of scroll) ---------- */
-const HOLD = [0, 192, 384, 576, 768, 960, 1152];
-const OFF = [0, 193, 385, 577, 769, 961];
-const LAST = 1152;
-// The hero and the storm have no steps to read through, so they rest only briefly: the first scroll already starts the descent
-// (they were .9 of a screen each, and the hero took a whole screen of scrolling before it began to leave).
-const HL = PH ? [.18, .5, 3.4, 3.4, 2.5, 4.1, 2.9] : [.18, .5, 1.5, 1.5, 2.5, 4.1, 2.9];
-const CL = [1.2, 1.15, 1.6, 1.6, 1.6, 1.6];
+// Seven sections, each a full screen with its own still of the approved film. A section rests (h) while its steps are read, then leaves (c):
+// it travels up with the scroll, one screen of scroll for one screen of travel, and the next section comes up from under it.
+const HOLD = [0, 192, 384, 576, 768, 960, 1152];        // the film frame each still is: `drawn` and `curG` are counted in these
+// The hero and the storm have no steps to read through, so they barely rest: the first scroll already moves the page.
+const HL = PH ? [.04, .4, 3.4, 3.4, 2.5, 4.1, 2.9] : [.04, .4, 1, 1, 2.5, 4.1, 2.9];
+const CL = [1, 1, 1, 1, 1, 1];
 const SEG = [];
 for (let i = 0; i < 7; i++) { SEG.push({ h: i, len: HL[i] }); if (i < 6) SEG.push({ c: i, len: CL[i] }); }
 let TOTAL = 0; for (const s of SEG) { s.s = TOTAL; TOTAL += s.len; s.e = TOTAL; }
 const holdSeg = i => SEG[i * 2];
 const BIAS = [.42, .61, .72, .66, .8, .66, .77];
-// clip 2 has about 1.5 s of near-dark cloud in the middle: spend less scroll on it
-const REMAP = { 1: [[0, 0], [.55, .5], [.7, .78], [1, 1]] };
-function remap(c, u) {
-  const e = .5 * u + .5 * sm(u), k = REMAP[c];
-  if (!k) return e;
-  for (let i = 1; i < k.length; i++) if (e <= k[i][0]) { const a = k[i - 1], b = k[i]; return a[1] + (b[1] - a[1]) * (e - a[0]) / (b[0] - a[0]); }
-  return 1;
-}
+const PAR = .3;                                         // the picture coming up travels this much less than the page, so it is uncovered as it arrives
+const RIDE = PH ? {} : { 2: 1, 3: 1 };                  // sections whose agents and labels stay on the picture while it leaves (on a phone the camera lets go of the step first)
 function segAt(t) { for (let i = 0; i < SEG.length; i++) if (t < SEG[i].e) return i; return SEG.length - 1; }
 function stepOf(s, u) {
   const st = STOPS[s]; if (!st || !st.step || u < STEP_A) return -1;
@@ -1283,13 +1236,9 @@ const scenes = $$('.scene'), groups = {};
 $$('.fl-g').forEach(g => groups[g.dataset.s] = g);
 if (LITE) { cv.width = 1280; cv.height = 720; }
 
-/* ---------- frames: bundles -> blobs -> bitmaps near the playhead ---------- */
-const blobs = new Array(LAST + 1);
-const clipReady = [false, false, false, false, false, false];
-const BUND = [];
-for (let c = 0; c < 6; c++) BUND.push({ c, half: 0, url: `/world/f/c${c + 1}a.json` });
-if (!SMALL) for (let c = 0; c < 6; c++) BUND.push({ c, half: 1, url: `/world/f/c${c + 1}b.json` });
-const SIZE = {"/world/f/c1a.json": 5943958, "/world/f/c2a.json": 3853390, "/world/s/agents.mp3": 45757, "/world/s/chip.mp3": 34420, "/world/s/click.wav": 22094, "/world/s/core.mp3": 84889, "/world/s/enter.mp3": 70992, "/world/s/hover.wav": 12392, "/world/s/music.mp3": 1012340, "/world/s/nodes.mp3": 48683, "/world/s/orbit.mp3": 70992, "/world/s/scramble.mp3": 26009, "/world/s/step.wav": 79424, "/world/s/storm.mp3": 59654, "/world/s/surface.mp3": 45757, "/world/f/c1a.json#gate": 776302};
+/* ---------- pictures: one still of the approved film for each section (site/a/st0.webp to st6.webp, the film's own resting frames) ---------- */
+const ST = SCENES.map((s, i) => `/world/a/st${i}.webp`), still = new Array(7), stOk = [false, false, false, false, false, false, false];
+const SIZE = {"/world/a/st0.webp": 96104, "/world/a/st1.webp": 42532, "/world/a/st2.webp": 61958, "/world/a/st3.webp": 59678, "/world/a/st4.webp": 42618, "/world/a/st5.webp": 76834, "/world/a/st6.webp": 86182, "/world/s/agents.mp3": 45757, "/world/s/chip.mp3": 34420, "/world/s/click.wav": 22094, "/world/s/core.mp3": 84889, "/world/s/enter.mp3": 70992, "/world/s/hover.wav": 12392, "/world/s/music.mp3": 1012340, "/world/s/nodes.mp3": 48683, "/world/s/orbit.mp3": 70992, "/world/s/scramble.mp3": 26009, "/world/s/step.wav": 79424, "/world/s/storm.mp3": 59654, "/world/s/surface.mp3": 45757};
 const got = {};
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -1307,60 +1256,12 @@ async function pull(url, kind) {
         blob = new Blob(parts);
       } else blob = await r.blob();
       got[url] = SIZE[url] || got[url];
-      return kind === 'json' ? JSON.parse(await blob.text()) : await blob.arrayBuffer();
+      return kind === 'json' ? JSON.parse(await blob.text()) : kind === 'blob' ? blob : await blob.arrayBuffer();
     } catch (e) { err = e; await sleep(600 * (tries + 1)); }
   }
   throw err;
 }
-function b64blob(s) {
-  let u;
-  if (Uint8Array.fromBase64) u = Uint8Array.fromBase64(s);
-  else { const bin = atob(s); u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); }
-  return new Blob([u], { type: 'image/webp' });
-}
-const have = [0, 0, 0, 0, 0, 0];        // per clip: how many frames of its first half have arrived, in order
-const GATE_F = 6;                       // frames of the first clip that must be here before Enter
-let gateOpen = null; const gateFrames = new Promise(r => { gateOpen = r; });
-async function streamBundle(b) {        // every line of the file is one frame: it becomes usable the moment its line has arrived
-  const url = b.url; got[url] = 0;
-  const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status);
-  let j = 0, since = 0;
-  const put = line => {
-    const a = line.indexOf('"'), z = line.lastIndexOf('"'); if (a < 0 || z <= a) return;
-    const i = OFF[b.c] + j * 2 + b.half; if (!blobs[i]) { blobs[i] = b64blob(line.slice(a + 1, z)); since++; }
-    j++;
-    if (!b.half) { if (j > have[b.c]) have[b.c] = j; if (b.c === 0 && j >= GATE_F) gateOpen(); }
-  };
-  if (r.body && r.body.getReader && window.TextDecoder) {
-    const rd = r.body.getReader(), td = new TextDecoder(); let buf = '';
-    for (;;) {
-      const { done, value } = await rd.read(); if (done) break;
-      got[url] += value.length; buf += td.decode(value, { stream: true });
-      for (let n; (n = buf.indexOf('\n')) >= 0;) { put(buf.slice(0, n)); buf = buf.slice(n + 1); if (since >= 4) { since = 0; await sleep(0); } }   // a fast connection delivers many frames at once: unpack a few, then let the page draw
-    }
-    if (buf) put(buf);
-  } else { const all = (await r.text()).split('\n'); for (const line of all) { put(line); if (since >= 4) { since = 0; await sleep(0); } } }
-  got[url] = SIZE[url] || got[url];
-  if (!b.half) { clipReady[b.c] = true; if (b.c === 0) gateOpen(); }
-}
-async function loadBundle(b) {
-  let err;
-  for (let tries = 0; tries < 3; tries++) { try { return await streamBundle(b); } catch (e) { err = e; await sleep(600 * (tries + 1)); } }
-  throw err;
-}
-// how far the film may play: every finished clip, then into the next one as far as its frames have arrived
-let limKey = -1, limVal = 0;
-function tLimit() {
-  let c = 0; while (c < 6 && clipReady[c]) c++;
-  if (c === 6) return TOTAL;
-  const n = have[c], key = c * 1000 + n; if (key === limKey) return limVal;
-  const sg = SEG[2 * c + 1], fmax = OFF[c] + 2 * (n - 1) - HOLD[c]; let u = 0;
-  if (n > 0 && fmax > 0) { let lo = 0, hi = 1; for (let i = 0; i < 14; i++) { const m = (lo + hi) / 2; if (remap(c, m) * 192 <= fmax) lo = m; else hi = m; } u = lo; }
-  limKey = key; limVal = sg.s + sg.len * u; return limVal;
-}
-
-const bm = new Map();           // frame -> ImageBitmap | 1 (decoding)
-const AHEAD = SMALL ? 9 : 14, BEHIND = SMALL ? 4 : 5, KEEP = SMALL ? 14 : 24, MAXP = SMALL ? 4 : 6;
+let gateOpen = null; const gateFrames = new Promise(r => { gateOpen = r; });        // the first section's picture is here: the page can open
 let bmOpts = LITE ? { resizeWidth: 1280, resizeHeight: 720, resizeQuality: 'medium' } : null, useBitmap = 'createImageBitmap' in window;
 function decode(blob) {
   if (useBitmap) {
@@ -1369,38 +1270,10 @@ function decode(blob) {
   }
   return new Promise((res, rej) => { const im = new Image(), u = URL.createObjectURL(blob); im.onload = () => { URL.revokeObjectURL(u); res(im); }; im.onerror = e => { URL.revokeObjectURL(u); rej(e); }; im.src = u; });
 }
+async function loadStill(i) { const b = await pull(ST[i], 'blob'); still[i] = await decode(b.slice(0, b.size, 'image/webp')); stOk[i] = true; if (!i) gateOpen(); }
+// how far the page may be scrolled: to the end of the last section whose picture, and every one before it, has arrived
+function tLimit() { let c = 0; while (c < 7 && stOk[c]) c++; return c === 7 ? TOTAL : c ? holdSeg(c - 1).e : 0; }
 let curG = 0, drawn = -1;
-// A fast scroll runs the film at well over 100 frames a second: more than a screen shows, and decoding them all is what
-// drops frames. Above DEC_MAX a second only every 2nd / 4th / 8th frame of each clip is decoded; at rest it is every frame again.
-// On phones the limit follows how long this phone really takes to decode a frame (decMs, a running average): a fast one decodes every frame it has
-// at a normal scroll, a slow one keeps the old limit of 36.
-const DEC_UNIT = SMALL ? 2 : 1;
-let filmRate = 0, pumpM = DEC_UNIT, decMs = 78;
-const decMax = () => SMALL ? Math.max(30, Math.min(96, .7 * 1000 * MAXP / decMs)) : 66;
-function pump(g, dir, rate) {
-  filmRate += ((rate || 0) - filmRate) * .3;
-  const DEC_MAX = decMax();
-  let m = DEC_UNIT; while (m < 8 && filmRate / m > DEC_MAX) m *= 2;
-  pumpM = m;
-  const ahead = m > DEC_UNIT ? Math.min(KEEP - 2, AHEAD * m / DEC_UNIT) : AHEAD;
-  let pend = 0; bm.forEach(v => { if (v === 1) pend++; });
-  for (let k = 0; k <= ahead && pend < MAXP; k++) {
-    for (const i of (k && k <= BEHIND ? [g + dir * k, g - dir * k] : [g + dir * k])) {
-      if (i < 0 || i > LAST || !blobs[i] || bm.has(i) || pend >= MAXP) continue;
-      if (m > DEC_UNIT && (i - (i > 192 ? Math.floor((i - 1) / 192) * 192 + 1 : 0)) % m) continue;
-      pend++; bm.set(i, 1); const d0 = performance.now();
-      decode(blobs[i]).then(b => { decMs += (performance.now() - d0 - decMs) * .15; if (Math.abs(i - curG) > KEEP) { b.close && b.close(); bm.delete(i); } else bm.set(i, b); }, () => bm.delete(i));
-    }
-  }
-  bm.forEach((v, i) => { if (v !== 1 && Math.abs(i - g) > KEEP) { v.close && v.close(); bm.delete(i); } });
-}
-function best(g) {
-  for (let k = 0; k <= 10; k++) {
-    let v = bm.get(g - k); if (v && v !== 1) return [g - k, v];
-    v = bm.get(g + k); if (v && v !== 1) return [g + k, v];
-  }
-  return null;
-}
 
 /* ---------- agent text: titles decode, sentences stream in word by word ---------- */
 const GL = '01<>/[]{}=+*#_AEKMNRSTXZ';
@@ -1526,7 +1399,7 @@ function layout() {
   FW = Math.max(VW, VH * 16 / 9); FH = FW * 9 / 16; Lnow = NaN;
   journey.style.height = Math.round((TOTAL + 1) * H) + 'px';
   for (const e of [fbox, ibox]) { if (!e) continue; e.style.width = FW + 'px'; e.style.height = FH + 'px'; e.style.top = -(FH - VH) / 2 + 'px'; }
-  layoutCallouts(); layoutRail(); layoutWork(); lkLayout(); kcLayout();
+  layoutCallouts(); layoutRail(); layoutWork(); kcLayout();
 }
 function setLeft(bias) {
   const x = -(FW - VW) * bias;
@@ -1795,7 +1668,7 @@ function typeCap(txt, sound = true) {
 const capFor = i => `// ${pad2(i + 1)}_${SCENES[i][0].toUpperCase()}   ${SCENES[i][1].toUpperCase()}`.slice(0, PH ? 40 : 200);
 
 /* ---------- state + main loop ---------- */
-let entered = false, t = 0, tT = 0, last = performance.now(), prevF = 0, dir = 1, introK = RM ? 0 : .07;
+let entered = false, t = 0, tT = 0, last = performance.now(), dir = 1, introK = RM ? 0 : .07;
 let pinT = null;   // test hook: hold the journey at one point whatever the scroll position
 let sceneNow = -1, waiting = false, px = 0, py = 0, pxT = 0, pyT = 0, sayN = -1, camStr = '', quietUntil = 0, Know = 0;
 const onState = scenes.map(() => false), gK = { 2: 0, 3: 0, 4: 0, 6: 0 };
@@ -1886,109 +1759,29 @@ addEventListener('wheel', e => {
   if (!SS.on) { SS.on = true; SS.last = performance.now(); requestAnimationFrame(ssTick); }
 }, { passive: false });
 
-/* ---------- lock-on (storm to surface) ---------- */
-// Falling out of the storm a marker holds the middle of the screen. As the surface comes up a viewfinder closes round it: inside it the film is sharp,
-// outside lies a small, soft copy of the same picture with red and blue pulled apart. On landing the frame opens out to the screen's own corner marks.
-const lk = $('#lk'), lkG = $('#lkG'), lkGx = lkG.getContext('2d'), lkGr = $('#lkGr'), lkT = $('#lkT'), lkC = $('#lkC'), lkSc = $('#lkSc'), lkPa = [1, 2, 3, 4, 5].map(i => $$('#lkF .f' + i));   // each line three times: red, blue, white
-const lkTmp = document.createElement('canvas'), lkTx = lkTmp.getContext('2d'), lkH1 = document.createElement('canvas'), lkH1x = lkH1.getContext('2d'), lkH2 = document.createElement('canvas'), lkH2x = lkH2.getContext('2d'), cs = { X: 0, Y: 0, S: 1, L: 0 };
-let lkOn = false, lkKey = '', lkDrawn = -1, lkCam = '', lkHit = false, lkEdge = -20;
-const LKM = 12;   // the soft copy is this much larger than the screen all round (see .lk-g)
-function lkLayout() {
-  const w = VW >= VH ? 240 : 136, h = VW >= VH ? 136 : 240; if (lkG.width !== w || lkH1.width !== w * 4) { lkG.width = lkTmp.width = w; lkG.height = lkTmp.height = h; lkH1.width = w * 4; lkH1.height = h * 4; lkH2.width = w * 2; lkH2.height = h * 2; }
-  const b = $('.br.tl'), r = b && b.getBoundingClientRect(), sr = stage.getBoundingClientRect(); lkEdge = r && r.width ? r.left - sr.left : -20; lkKey = ''; lkDrawn = -1;
-}
-function lkPath(i, d, o, dash) { for (const e of lkPa[i]) { e.setAttribute('d', d); e.style.opacity = o; if (dash != null) e.style.strokeDashoffset = dash; } }
-function lkBox(a) {   // the window on screen: a = 0 at rest, a = 1 opened out to the corner marks
-  const mx = PH ? (LS ? .16 : .07) : .15, t0 = PH ? (LS ? .17 : .2) : .17, t1 = PH ? (LS ? .2 : .38) : .2, e = lkEdge;
-  return [VW * mx + (e - VW * mx) * a, VH * t0 + (e - VH * t0) * a, VW * (1 - mx) + (VW - e - VW * (1 - mx)) * a, VH * (1 - t1) + (VH - e - VH * (1 - t1)) * a];
-}
-function lkDraw() {
-  const k = cv.width / FW, top0 = -(FH - VH) / 2, w = lkG.width, h = lkG.height;
-  let sx = (FW / 2 + (-LKM - cs.L - FW / 2 - cs.X) / cs.S) * k, sy = (FH / 2 + (-LKM - top0 - FH / 2 - cs.Y) / cs.S) * k, sw = (VW + 2 * LKM) / cs.S * k, sh = (VH + 2 * LKM) / cs.S * k;
-  sx = clamp(sx, 0, cv.width - 2); sy = clamp(sy, 0, cv.height - 2); sw = Math.min(sw, cv.width - sx); sh = Math.min(sh, cv.height - sy);
-  try {
-    lkH1x.drawImage(cv, sx, sy, sw, sh, 0, 0, w * 4, h * 4); lkH2x.drawImage(lkH1, 0, 0, w * 2, h * 2);   // halved step by step: a clean small picture, not a jagged one
-    lkGx.globalCompositeOperation = 'source-over'; lkGx.fillStyle = '#000'; lkGx.fillRect(0, 0, w, h);
-    for (const [col, z] of [['#f00', 1.044], ['#0f0', 1.022], ['#00f', 1]]) {             // each colour a little larger than the last: they part towards the edges, as in a lens
-      lkTx.globalCompositeOperation = 'source-over'; lkTx.drawImage(lkH2, 0, 0, w, h);
-      lkTx.globalCompositeOperation = 'multiply'; lkTx.fillStyle = col; lkTx.fillRect(0, 0, w, h);
-      lkGx.globalCompositeOperation = 'lighter'; lkGx.drawImage(lkTmp, -w * (z - 1) / 2, -h * (z - 1) / 2, w * z, h * z);
-    }
-    lkGx.globalCompositeOperation = 'source-over'; lkGx.fillStyle = 'rgba(0,0,0,.2)'; lkGx.fillRect(0, 0, w, h);
-  } catch (e) {}
-}
-function lkSet(pin, pout, rs) {
-  const on = entered && rs > 0 && pout < 1;
-  if (on !== lkOn) { lkOn = on; lk.style.visibility = on ? 'visible' : 'hidden'; if (!on) { lkKey = ''; lkDrawn = -1; if (lkHit) { lkHit = false; lk.classList.remove('hit'); } } }
-  if (!on) return;
-  const g = LITE ? 0 : pin * (1 - pout), key = pin.toFixed(3) + '|' + pout.toFixed(3) + '|' + rs.toFixed(3) + '|' + kcR.toFixed(1) + '|' + kcRo.toFixed(2);
-  if (key !== lkKey) {
-    lkKey = key;
-    const r0 = lkBox(0), [a0, b0, a1, b1] = lkBox(pout), z = 1 + .22 * (1 - pin), cx = (a0 + a1) / 2, cy = (b0 + b1) / 2, mx = (r0[0] + r0[2]) / 2, my = (r0[1] + r0[3]) / 2;
-    const x0 = cx + (a0 - cx) * z, x1 = cx + (a1 - cx) * z, y0 = cy + (b0 - cy) * z, y1 = cy + (b1 - cy) * z, c = Math.min(26, VW * .035), f = v => v.toFixed(1);
-    const pts = [[x0 + c, y0], [x1 - c, y0], [x1, y0 + c], [x1, y1 - c], [x1 - c, y1], [x0 + c, y1], [x0, y1 - c], [x0, y0 + c]];
-    const vis = 1 - pout, bh = (y1 - y0) * .3, o = 15, l = 11, fade = 1 - clamp(pout * 2.4);
-    lkPath(0, 'M' + pts.map(p => f(p[0]) + ' ' + f(p[1])).join('L') + 'Z', (Math.min(1, pin * 3) * (.35 + .65 * vis)).toFixed(3), (1 - pin).toFixed(3));
-    lkPath(1, `M${f(x0)} ${f(cy - bh / 2)}V${f(cy + bh / 2)}M${f(x1)} ${f(cy - bh / 2)}V${f(cy + bh / 2)}`, (clamp((pin - .6) / .4) * fade).toFixed(3));
-    lkPath(2, [[x0 - o, y0 - o, 1, 1], [x1 + o, y0 - o, -1, 1], [x0 - o, y1 + o, 1, -1], [x1 + o, y1 + o, -1, -1]].map(([x, y, a, b]) => `M${f(x + a * l)} ${f(y)}H${f(x)}V${f(y + b * l)}`).join(''), (clamp((pin - .3) / .5) * .6 * fade).toFixed(3));
-    const rr = kcR > 0 ? kcR : 8 + 30 * (1 - sm(rs)), ro = (kc ? (kcR > 0 ? kcRo : 0) : clamp(rs * 4)) * fade;
-    lkPath(3, `M${f(mx)} ${f(my - rr)}L${f(mx + rr)} ${f(my)}L${f(mx)} ${f(my + rr)}L${f(mx - rr)} ${f(my)}Z`, ro.toFixed(3));
-    lkPath(4, `M${f(mx)} ${f(my - 2.4)}L${f(mx + 2.4)} ${f(my)}L${f(mx)} ${f(my + 2.4)}L${f(mx - 2.4)} ${f(my)}Z`, kc ? '0' : ro.toFixed(3));
-    const cw = VW + 2 * LKM, chh = VH + 2 * LKM, clip = `polygon(evenodd,0 0,${cw}px 0,${cw}px ${chh}px,0 ${chh}px,0 0,${pts.concat([pts[0]]).map(p => f(p[0] + LKM) + 'px ' + f(p[1] + LKM) + 'px').join(',')})`;
-    lkG.style.webkitClipPath = clip; lkG.style.clipPath = clip; lkG.style.opacity = g.toFixed(3);
-    const tk = clamp((pin - .45) / .5);
-    lkT.style.transform = `translate(${f(x0 + Math.max(14, VW * .022))}px,${f(y0)}px) translateY(-56%)`; lkT.style.clipPath = lkT.style.webkitClipPath = `inset(-30% ${((1 - tk) * 100).toFixed(1)}% -30% -5%)`; lkT.style.opacity = fade.toFixed(3);
-    lkC.style.transform = `translate(${f(x1 - 18)}px,${f(y1 - 14)}px) translate(-100%,-100%)`; lkC.style.opacity = (clamp((pin - .75) / .25) * fade).toFixed(3);
-    if (lkGd) { lkGd.style.opacity = fade.toFixed(3); lkRp.style.left = f(mx) + 'px'; lkRp.style.top = f(my) + 'px'; }
-    for (const e of lkGd ? [lkGr, lkSc, lkGd] : [lkGr, lkSc]) { e.style.left = f(r0[0]) + 'px'; e.style.top = f(r0[1]) + 'px'; e.style.width = f(r0[2] - r0[0]) + 'px'; e.style.height = f(r0[3] - r0[1]) + 'px'; }
-  }
-  if (g > .01 && (drawn !== lkDrawn || camStr !== lkCam)) { lkDrawn = drawn; lkCam = camStr; lkDraw(); }
-  if (pin >= .995 && pout < .05) { if (!lkHit) { lkHit = true; lk.classList.add('hit'); if (dir > 0 && performance.now() > quietUntil) play('step', .3); } }
-  else if ((pin < .9 || pout > .5) && lkHit) { lkHit = false; lk.classList.remove('hit'); }
-}
-
-/* ---------- the chip that rises in the storm and lands on the surface (chip A, approved 6 Dec 2026) ---------- */
-// Diving into the storm, threads of light gather first; the chip rises from the bottom of the screen to meet them and rests in the middle, on its corner.
-// On the way down it falls ahead of the camera and shrinks to the marker the viewfinder closes round; on lock a grid of light comes on inside the frame.
+/* ---------- the chip that hangs in the storm (chip A, approved 6 Dec 2026) ---------- */
+// It belongs to the storm section and travels with it. Threads of light hang down from the top of the section in long S curves and meet at the
+// chip's top corner; the chip rests in the middle, on its corner.
+const cs = { X: 0, Y: 0, S: 1, L: 0 };   // where the camera is, as last set
 const KC = 'a', kc = mk('div', 'kc'), KCN = 10, KCD = 5;
-let kcR = -1, kcRo = 0, kcOn = false, kcSa = 0, kcK = 1, kcLines = [], kcS, kcSx, kcP, kcE, kcF, kcH, kcM, kcDot, lkGd, lkGdC, lkRp;
+let kcOn = false, kcSa = 0, kcK = 1, kcLines = [], kcTr = '';
 const kcRng = s => () => (s = s * 16807 % 2147483647) / 2147483647;
-if (kc) {
-  document.body.classList.add('kcm'); kc.setAttribute('aria-hidden', 'true');
-  kc.innerHTML = `<canvas class="kc-s"></canvas><div class="kc-p"><i class="kc-h"></i>${Array.from({ length: KCN }, () => `<img class="kc-e" src="/world/a/k${KC}e.webp" alt="" decoding="async">`).join('')}<img class="kc-f" src="/world/a/k${KC}.webp" alt="" decoding="async"></div><img class="kc-m" src="/world/a/k${KC}s.webp" alt="" decoding="async">`;
-  lk.parentNode.insertBefore(kc, lk);
-  kcS = $('.kc-s', kc); kcSx = kcS.getContext('2d'); kcP = $('.kc-p', kc); kcE = $$('.kc-e', kc); kcF = $('.kc-f', kc); kcH = $('.kc-h', kc); kcM = $('.kc-m', kc);
-  lkGd = mk('i', 'lk-gd', '<canvas></canvas>'); lk.insertBefore(lkGd, lkSc); lkGdC = lkGd.firstChild; lkRp = mk('i', 'lk-rp'); lk.insertBefore(lkRp, lkSc);
-  kcDot = document.createElement('canvas'); kcDot.width = kcDot.height = 64;                // one soft point of light, drawn wherever a glow is needed
+document.body.classList.add('kcm'); kc.setAttribute('aria-hidden', 'true');
+kc.innerHTML = `<canvas class="kc-s"></canvas><div class="kc-p"><i class="kc-h"></i>${Array.from({ length: KCN }, () => `<img class="kc-e" src="/world/a/k${KC}e.webp" alt="" decoding="async">`).join('')}<img class="kc-f" src="/world/a/k${KC}.webp" alt="" decoding="async"></div>`;
+stage.insertBefore(kc, scenes[0]);
+const kcS = $('.kc-s', kc), kcSx = kcS.getContext('2d'), kcP = $('.kc-p', kc), kcE = $$('.kc-e', kc), kcF = $('.kc-f', kc), kcDot = document.createElement('canvas');
+$('.kc-h', kc).style.opacity = .95;
+kcDot.width = kcDot.height = 64;                // one soft point of light, drawn wherever a glow is needed
+{
   const x = kcDot.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32);
   g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.16, 'rgba(215,232,255,.85)'); g.addColorStop(.42, 'rgba(110,165,255,.26)'); g.addColorStop(1, 'rgba(80,140,255,0)');
   x.fillStyle = g; x.fillRect(0, 0, 64, 64);
 }
 function kcLayout() {
-  if (!kc) return;
   kcK = Math.min(2, devicePixelRatio || 1, 1100 / VW); kcS.width = Math.round(VW * kcK); kcS.height = Math.round(VH * kcK); kcSa = 0;
   const rnd = kcRng(5), n = PH ? 7 : 11; kcLines = [];
   for (let i = 0; i < n; i++) { const v = (i + .5) / n * 2 - 1; kcLines.push({ w: (v + (rnd() - .5) * .14) * (PH ? .5 : .27), r1: rnd(), r2: rnd(), r3: rnd() - .5, r4: rnd(), sp: .1 + .09 * rnd(), ph: rnd() }); }
-  // the grid: drawn once at the frame's resting size, then only shown and hidden
-  const r0 = lkBox(0), w = r0[2] - r0[0], h = r0[3] - r0[1], k = Math.min(2, devicePixelRatio || 1, 1400 / w), c = lkGdC, g = c.getContext('2d'), rn = kcRng(11);
-  c.width = Math.round(w * k); c.height = Math.round(h * k); g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, w, h); g.globalCompositeOperation = 'lighter'; g.lineCap = 'round';
-  const cell = clamp(w / 26, 22, 44), nx = Math.ceil(w / cell / 2), ny = Math.ceil(h / cell / 2), cx = w / 2, cy = h / 2, R = Math.min(w * .5, h * .78);
-  const fall = (X, Y) => clamp(1 - Math.pow(Math.hypot((X - cx) / R, (Y - cy) / (R * .7)), 1.7));
-  const seg = (x0, y0, x1, y1) => {
-    const f = fall((x0 + x1) / 2, (y0 + y1) / 2), r = rn(), a = f * (.3 + .7 * rn()); if (f < .03 || r > .22 + .55 * f) return;
-    g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.strokeStyle = `rgba(110,170,255,${(a * .17).toFixed(3)})`; g.lineWidth = 5; g.stroke();
-    g.strokeStyle = `rgba(218,234,255,${(a * .82).toFixed(3)})`; g.lineWidth = 1.1; g.stroke();
-  };
-  for (let i = -nx; i <= nx; i++) for (let j = -ny; j < ny; j++) seg(cx + i * cell, cy + j * cell, cx + i * cell, cy + (j + 1) * cell);
-  for (let j = -ny; j <= ny; j++) for (let i = -nx; i < nx; i++) seg(cx + i * cell, cy + j * cell, cx + (i + 1) * cell, cy + j * cell);
-  for (let i = -nx; i <= nx; i++) for (let j = -ny; j <= ny; j++) {                                                  // a flare where some of the lines cross
-    const X = cx + i * cell, Y = cy + j * cell, f = fall(X, Y); if (f < .12 || rn() > .2 * f + .02 || (!i && !j)) continue;
-    const L = cell * (.45 + .75 * rn());
-    for (const [dx, dy] of [[1, 0], [0, 1]]) { const q = g.createLinearGradient(X - dx * L, Y - dy * L, X + dx * L, Y + dy * L); q.addColorStop(0, 'rgba(150,195,255,0)'); q.addColorStop(.5, `rgba(242,248,255,${f.toFixed(3)})`); q.addColorStop(1, 'rgba(150,195,255,0)'); g.strokeStyle = q; g.lineWidth = 2.2; g.beginPath(); g.moveTo(X - dx * L, Y - dy * L); g.lineTo(X + dx * L, Y + dy * L); g.stroke(); }
-    g.globalAlpha = f; g.drawImage(kcDot, X - 10, Y - 10, 20, 20); g.globalAlpha = 1;
-  }
 }
-// threads of light hanging down from above in long S curves. While the chip is still on its way their ends hang loose; when it arrives they meet at its top corner.
 function kcStreaks(now, ax, ay, sa, loose) {
   const x = kcSx; x.setTransform(kcK, 0, 0, kcK, 0, 0); x.clearRect(0, 0, VW, VH); kcSa = sa; if (sa <= .01) return;
   x.globalCompositeOperation = 'lighter'; x.lineCap = 'round';
@@ -2010,29 +1803,46 @@ function kcStreaks(now, ax, ay, sa, loose) {
   }
   const bl = ((PH ? 76 : 116) + (RM ? 0 : 16 * Math.sin(tm * 2.3))) * (1 - loose); x.globalAlpha = sa * .95 * (1 - loose); x.drawImage(kcDot, ax - bl / 2, ay - bl / 2, bl, bl); x.drawImage(kcDot, ax - bl * 1.6, ay - bl * .12, bl * 3.2, bl * .24); x.globalAlpha = 1;
 }
-function kcSet(sg, hs, u, now) {
-  if (!kc) return;
-  let on = false, k = 1, q = 0, sa = 0, fd = 1, hd = 0;                                        // k: how far the chip has risen, q: how far it has fallen away, hd: drift while it rests
-  if (entered) {
-    if (sg.c === 0 && u > .36) { on = true; k = sm(clamp((u - .52) / .48)); sa = sm(clamp((u - .38) / .26)); hd = -1; }
-    else if (hs === 1) { on = true; sa = 1; hd = u * 2 - 1; }
-    else if (sg.c === 1) { on = true; q = Math.pow(clamp(u / .92), 2.6); sa = 1 - clamp(u / .22); hd = 1; }
-    else if (hs === 2) { fd = 1 - clamp(sm(clamp(u / (PH ? .05 : .1))) * 2.4); on = fd > .003; q = 1; }
-  }
+function kcSet(y, hd, now) {            // y: where the storm section is, in screens (0 on screen, 1 a screen below, -1 a screen above); hd: a small drift while it rests
+  const on = entered && y < 1 && y > -1;
   if (on !== kcOn) { kcOn = on; kc.style.visibility = on ? 'visible' : 'hidden'; if (!on && kcSa) { kcSx.setTransform(1, 0, 0, 1, 0, 0); kcSx.clearRect(0, 0, kcS.width, kcS.height); kcSa = 0; } }
-  if (!on) { kcR = -1; return; }
-  const r0 = lkBox(0), mx = (r0[0] + r0[2]) / 2, my = (r0[1] + r0[3]) / 2, tm = RM ? 0 : now / 1000, f = v => v.toFixed(2);
-  const S0 = PH ? (LS ? VH * .32 : Math.min(VW * .5, VH * .25)) : Math.min(VH * .31, VW * .3), S1 = PH ? 19 : 22, size = S0 * Math.pow(S1 / S0, q);
-  const rest = VH * (PH ? (LS ? .41 : .39) : .435) - hd * VH * .012, below = VH + S0 * .95;       // where it rests; where it starts, out of sight under the screen
-  const X = VW * .5 + (mx - VW * .5) * q, Y = (rest + (below - rest) * (1 - k)) * (1 - q) + my * q + (1 - q) * Math.sin(tm * .9) * VH * .006;
-  const rx = (1 - q) * (-9 - 26 * (1 - k) + 1.5 * Math.sin(tm * .6) - py * 3), ry = (1 - q) * (3 + 1.5 * Math.sin(tm * .45) + px * 3), rz = 45 + (1 - q) * 1.2 * Math.sin(tm * .33);   // face-on, a regular diamond: only a small lean, more while it rises
-  const m = clamp((64 - size) / 26);                                        // near marker size a small sharp copy takes over from the large picture
-  kcP.style.transform = `translate3d(${f(X)}px,${f(Y)}px,0) scale(${(size / 400).toFixed(4)})`; kcP.style.opacity = f(fd * (1 - m)); kcH.style.opacity = f((1 - q) * k * .95);
-  if (m < 1) { const R = `rotateX(${f(rx)}deg) rotateY(${f(ry)}deg) rotateZ(${f(rz)}deg)`; kcF.style.transform = R; for (let i = 0; i < KCN; i++) kcE[i].style.transform = R + ` translateZ(${-(KCN - i) * KCD}px)`; }
-  kcM.style.transform = `translate3d(${f(X)}px,${f(Y)}px,0) rotate(45deg) scale(${(size / 32).toFixed(4)})`; kcM.style.opacity = f(fd * m);
-  kcR = q > .7 ? size * .7071 + 6 : -1; kcRo = clamp((q - .8) / .2);
-  if (LITE) sa = 0;
-  if (sa > .01 || kcSa > .01) { const top = Y - size * .7071 * Math.cos(rx * Math.PI / 180) * .94; kcStreaks(now, X, Math.min(top, VH * (PH ? .5 : .44)), sa, 1 - k); }
+  if (!on) return;
+  const tr = y ? `translate3d(0,${(y * VH).toFixed(1)}px,0)` : ''; if (tr !== kcTr) { kcTr = tr; kc.style.transform = tr; }
+  const tm = RM ? 0 : now / 1000, f = v => v.toFixed(2);
+  const size = PH ? (LS ? VH * .32 : Math.min(VW * .5, VH * .25)) : Math.min(VH * .31, VW * .3);
+  const X = VW * .5, Y = VH * (PH ? (LS ? .41 : .39) : .435) - hd * VH * .012 + Math.sin(tm * .9) * VH * .006;
+  const rx = -9 + 1.5 * Math.sin(tm * .6) - py * 3, ry = 3 + 1.5 * Math.sin(tm * .45) + px * 3, rz = 45 + 1.2 * Math.sin(tm * .33);   // face-on, a regular diamond: only a small lean
+  kcP.style.transform = `translate3d(${f(X)}px,${f(Y)}px,0) scale(${(size / 400).toFixed(4)})`;
+  const R = `rotateX(${f(rx)}deg) rotateY(${f(ry)}deg) rotateZ(${f(rz)}deg)`; kcF.style.transform = R; for (let i = 0; i < KCN; i++) kcE[i].style.transform = R + ` translateZ(${-(KCN - i) * KCD}px)`;
+  if (!LITE) { const top = Y - size * .7071 * Math.cos(rx * Math.PI / 180) * .94; kcStreaks(now, X, Math.min(top, VH * (PH ? .5 : .44)), 1, 0); }
+}
+
+/* ---------- the picture: one section at rest, or one leaving with the next coming up from under it ---------- */
+const scY = scenes.map(() => 0), scTr = scenes.map(() => ''), IN = .42, OUT = .97;   // a section's words come on when it is this far in, and go when it is this far out
+let picKey = '', rideS = -1, rideTr = '', scrTr = '';
+const scrA = $('.scrim-v'), scrB = scrA.cloneNode(false); scrA.after(scrB); scrB.style.visibility = 'hidden';   // the gradient under a section's words: one for the section on screen, one for the section coming up
+function drawSlide(c, d) {              // d: how far section c has travelled up, in screen px
+  const A = still[c], B = still[c + 1], W = cv.width, Hc = cv.height, k = Hc / FH, S = cs.S;
+  const seam = clamp(((VH / 2 - d - cs.Y) / S + FH / 2) * k, 0, Hc);                 // the canvas row at the bottom edge of the section that is leaving
+  const dA = d / S * k, dB = (VH - d) * (1 - PAR) / S * k, xB = (BIAS[c] - BIAS[c + 1]) * (FW - VW) * W / FW;   // each picture keeps its own sideways crop on a narrow screen
+  ctx.drawImage(A, 0, -dA, W, Hc);
+  if (seam >= Hc) return;
+  ctx.save();
+  try {
+    ctx.beginPath(); ctx.rect(0, seam, W, Hc - seam); ctx.clip();
+    if (xB) { ctx.fillStyle = '#000'; ctx.fillRect(0, seam, W, Hc - seam); }
+    ctx.drawImage(B, xB, dB, W, Hc);
+    const sh = Hc * .09, g = ctx.createLinearGradient(0, seam, 0, seam + sh);       // the section above throws a soft shadow on the one below
+    g.addColorStop(0, 'rgba(0,0,0,.5)'); g.addColorStop(.35, 'rgba(0,0,0,.2)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, seam, W, sh);
+  } finally { ctx.restore(); }
+}
+function setRide(s, d) {                // the agents and labels of a section that is leaving stay on its picture, and stop at its bottom edge
+  if (s !== rideS) { if (rideS >= 0) { const g = groups[rideS].style; g.transform = g.clipPath = g.webkitClipPath = ''; } rideS = s; rideTr = ''; }
+  if (s < 0) return;
+  const tr = `translate3d(0,${(-d / cs.S).toFixed(2)}px,0)`; if (tr === rideTr) return; rideTr = tr;
+  const g = groups[s].style, cut = `inset(-50% -50% ${Math.max(0, FH / 2 - (VH / 2 - cs.Y) / cs.S).toFixed(1)}px -50%)`;
+  g.transform = tr; g.clipPath = g.webkitClipPath = cut;
 }
 
 function tick(now) {
@@ -2045,50 +1855,45 @@ function tick(now) {
   if (tT > lim) tT = lim;
   if (!entered) tT = 0;
   const tp = t;
-  // a mouse wheel moves in steps, so the journey glides after it; a finger already moves the page evenly, and gliding after it only makes the picture trail (about 150 ms)
+  // a mouse wheel moves in steps, so the page glides after it; a finger already moves the page evenly, and gliding after it only makes the picture trail (about 150 ms)
   if (RM) t = tT; else { t += (tT - t) * (1 - Math.pow(COARSE && !SS.on && pinT == null ? .5 : .89, dt / 16.67)); if (Math.abs(tT - t) < .0004) t = tT; }
-  const vel = Math.abs(t - tp) / dt * 1000;
+  if (t !== tp) dir = t > tp ? 1 : -1;
 
   const si = segAt(t), sg = SEG[si], u = clamp((t - sg.s) / sg.len);
-  let f, sc = 1.04, bias, near, hs = -1;
-  if (sg.h != null) { f = HOLD[sg.h]; sc += .03 * u; bias = BIAS[sg.h]; near = hs = sg.h; }
-  else { const r = remap(sg.c, u); f = HOLD[sg.c] + r * 192; sc += .03 * (1 - sm(Math.min(1, u / .35))); bias = BIAS[sg.c] + (BIAS[sg.c + 1] - BIAS[sg.c]) * sm(u); near = u < .5 ? sg.c : sg.c + 1; }
+  let bias, near, hs = -1, d = 0;                                                               // d: how far the section that is leaving has travelled up, in px
+  if (sg.h != null) { bias = BIAS[sg.h]; near = hs = sg.h; curG = HOLD[hs]; }
+  else { bias = BIAS[sg.c]; d = u * VH; near = u < .5 ? sg.c : sg.c + 1; curG = HOLD[sg.c] + Math.round(u * 192); }
 
-  // picture
-  const g = Math.round(f), fd = Math.abs(f - prevF); if (f !== prevF) dir = f > prevF ? 1 : -1; prevF = f; curG = g;
-  pump(g, dir, fd / dt * 1000);
-  // While the film moves, the picture is a dissolve between the nearest decoded frame at or before the playhead and the nearest after it, so it changes on
-  // every screen refresh and never steps, even where only every 2nd frame exists (phones) or only every 4th or 8th is being decoded (a fast scroll).
-  // At rest it is one whole frame, never a mix.
-  let lo = null, hi = null;
-  if (!RM && fd > .0015 && sg.c != null) {                                                     // only inside a clip, and only between frames of that clip: the mix never reaches across a resting frame
-    const g0 = Math.floor(f), a0 = HOLD[sg.c], z0 = HOLD[sg.c + 1];
-    for (let k = 0; k <= 9 && !lo && g0 - k >= a0 - 1; k++) { const v = bm.get(g0 - k); if (v && v !== 1) lo = [Math.max(g0 - k, a0), v]; }   // a phone rests on the frame before a0: it counts as a0
-    for (let k = 1; k <= 9 && !hi && g0 + k <= z0; k++) { const v = bm.get(g0 + k); if (v && v !== 1) hi = [g0 + k, v]; }
-    if (lo && hi && hi[0] <= lo[0]) hi = null;
+  // picture: a section at rest is one whole still; between two sections both are drawn, the one leaving on top
+  if (hs >= 0) {
+    if (still[hs] && picKey !== 'h' + hs) { try { ctx.drawImage(still[hs], 0, 0, cv.width, cv.height); picKey = 'h' + hs; drawn = HOLD[hs]; } catch (e) {} }
+  } else if (still[sg.c] && still[sg.c + 1]) {
+    const key = sg.c + '|' + d.toFixed(1) + '|' + cs.S.toFixed(4) + '|' + cs.Y.toFixed(1) + '|' + VW + 'x' + VH;
+    if (key !== picKey) { try { drawSlide(sg.c, d); picKey = key; drawn = HOLD[sg.c] + u * 192; } catch (e) {} }
   }
-  if (lo && hi) {
-    const mk = Math.round(clamp((f - lo[0]) / (hi[0] - lo[0])) * 12) / 12, at = lo[0] + (hi[0] - lo[0]) * mk;
-    if (at !== drawn) { try { ctx.globalAlpha = 1; ctx.drawImage(lo[1], 0, 0, cv.width, cv.height); if (mk > 0) { ctx.globalAlpha = mk; ctx.drawImage(hi[1], 0, 0, cv.width, cv.height); ctx.globalAlpha = 1; } drawn = at; } catch (e) { ctx.globalAlpha = 1; } }
-  } else { const b = best(g); if (b && b[0] !== drawn) { try { ctx.drawImage(b[1], 0, 0, cv.width, cv.height); drawn = b[0]; } catch (e) {} } }
 
-  // things fixed to the picture (agents, reticles, labels) show only while the resting frame is on screen
-  const K = hs >= 0 && Math.abs(drawn - HOLD[hs]) <= 1 ? sm(clamp((u - (hs === 2 ? (PH ? .03 : .06) : 0)) / .05)) * (hs === 6 ? 1 : 1 - sm(clamp((u - .95) / .05))) : 0;
+  // things fixed to the picture (agents, reticles, labels) show while their section rests, and on wide screens ride out with it
+  let K = 0, ks = -1;
+  if (hs >= 0) { if (drawn === HOLD[hs]) { ks = hs; K = sm(clamp(u / .05)) * (hs === 6 || RIDE[hs] ? 1 : 1 - sm(clamp((u - .95) / .05))); } }
+  else if (RIDE[sg.c] && picKey && picKey[0] !== 'h') { ks = sg.c; K = 1; }
   Know = K;
   // the camera follows the current step (every stepped picture on phones, the agents scene on wide screens); in the agents scene the focus follows it too
   let fw = 0, dk = -1;
   if (entered && hs >= 0 && (PH ? hs !== 5 : hs === 4) && STOPS[hs] && STOPS[hs].step) { const k = stepOf(hs, u); if (k >= 0) { const p = STOPS[hs].items[k].p; foT.x = p[0]; foT.y = p[1]; fw = K; if (hs === 4) dk = k; } }
-  foT.w = fw; setDof(dk, dk >= 0 ? K : 0); setRf(hs, hs === 6 ? stepOf(6, u) : dk, K, dt, near);
-  applyCam(sc, bias, dt);
-  // lock-on: the marker from early in the fall, the frame closing over its last part, opening again over the first of the landing
-  kcSet(sg, hs, u, now);
-  if (sg.c === 1) lkSet(sm(clamp((u - .62) / .3)), 0, clamp((u - .28) / .6)); else if (hs === 2) lkSet(1, sm(clamp(u / (PH ? .05 : .1))), 1); else lkSet(0, 1, 0);
+  foT.w = fw; setDof(dk, dk >= 0 ? K : 0); setRf(hs, hs === 6 ? stepOf(6, u) : dk, hs >= 0 ? K : 0, dt, near);
+  applyCam(1.04, bias, dt);
+
+  // where each section is: 0 on screen, above 0 that many screens below it, under 0 that many above
+  for (let i = 0; i < 7; i++) { const h = holdSeg(i); scY[i] = t < h.s ? (i ? Math.min(1, (h.s - t) / CL[i - 1]) : 0) : t > h.e && i < 6 ? -Math.min(1, (t - h.e) / CL[i]) : 0; }
+  kcSet(scY[1], hs === 1 ? u * 2 - 1 : scY[1] > 0 ? -1 : 1, now);
+  setRide(ks >= 0 && hs < 0 ? ks : -1, d);
+  const sd = d ? d.toFixed(1) : ''; if (sd !== scrTr) { scrTr = sd; scrA.style.transform = d ? `translate3d(0,${(-d).toFixed(1)}px,0)` : ''; scrB.style.transform = d ? `translate3d(0,${(VH - d).toFixed(1)}px,0)` : ''; scrB.style.visibility = d ? 'visible' : 'hidden'; }
 
   if (!entered) return;
   for (let i = 0; i < 7; i++) {
-    const h = holdSeg(i), pre = i === 1 ? .44 : i === 2 ? -.1 : .14;   // the surface's own words wait until the viewfinder opens
-    const on = (i === 0 || t > h.s - pre) && (i === 6 || t < h.e + .09);
+    const y = scY[i], on = y < IN && y > -OUT;
     if (on !== onState[i]) { onState[i] = on; scenes[i].classList.toggle('on', on); sceneFx(scenes[i], on); }
+    const tr = y ? `translate3d(0,${(y * VH).toFixed(1)}px,0)` : ''; if (tr !== scTr[i]) { scTr[i] = tr; scenes[i].style.transform = tr; }
   }
   setScene(near);
   for (const s of [2, 3, 4, 5, 6]) {
@@ -2097,12 +1902,12 @@ function tick(now) {
     if (k !== stepNow[s]) setStep(s, k);
   }
   for (const s of [2, 3, 4, 6]) {
-    const k = hs === s ? K : 0; if (k === gK[s]) continue;
+    const k = ks === s ? K : 0; if (k === gK[s]) continue;
     const was = gK[s] > .6, is = k > .6; gK[s] = k; if (was !== is) groupOn(s, is);
     const ag = STOPS[s].ag; for (let j = 0; j < ag.length; j++) ag[j].style.opacity = clamp(k * (1 + ag.length * .16) - j * .16).toFixed(3);
   }
   if (onState[5]) workTick(hs === 5 ? u : (t < holdSeg(5).s ? 0 : 1));
-  // the promise types out as you fall into the storm
+  // the promise types out as the storm section comes up
   const h1 = holdSeg(1), fr = RM ? (onState[1] ? 1 : 0) : clamp((t - (h1.s - .33)) / (.33 + h1.len * .45));
   const n = Math.round(fr * SAY.length);
   if (n !== sayN) { if (n > sayN && n < SAY.length) scr(.09, .45); sayN = n; sayT.textContent = SAY.slice(0, n); sayS.textContent = n > 0 && n < SAY.length ? GL[(Math.random() * GL.length) | 0] : ''; }
@@ -2170,12 +1975,12 @@ function setPct(p) {
 let seen = false; try { seen = sessionStorage.getItem('lv-world') === '1'; } catch (e) {}
 const MIN = RM || seen ? 500 : 2600, T0 = performance.now();
 const SND0 = ['click', 'enter', 'hover', 'orbit', 'scramble', 'step'], SND1 = Object.keys(SFX).filter(k => !SND0.includes(k));   // the sounds of the first screen; the music and the later scenes' sounds follow
-const GATE = SND0.map(k => `/world/s/${k}.${SFX[k]}`), GATE_FILM = SIZE['/world/f/c1a.json#gate'] || 1;                                   // Enter waits for these sounds and the first frames of the film only
+const GATE = SND0.map(k => `/world/s/${k}.${SFX[k]}`), GATE_FILM = SIZE[ST[0]] || 1;                                   // the page opens once these sounds and the first section's picture are here
 const GATE_BYTES = GATE.reduce((a, k) => a + SIZE[k], 0) + GATE_FILM;
 let gateDone = false, shown = 0, ready = false;
 function introTick(now) {
   if (ready) return;
-  const real = clamp((GATE.reduce((a, k) => a + Math.min(got[k] || 0, SIZE[k]), 0) + Math.min(got['/world/f/c1a.json'] || 0, GATE_FILM)) / GATE_BYTES);
+  const real = clamp((GATE.reduce((a, k) => a + Math.min(got[k] || 0, SIZE[k]), 0) + Math.min(got[ST[0]] || 0, GATE_FILM)) / GATE_BYTES);
   const target = Math.min(gateDone ? 1 : Math.min(real, .97), (now - T0) / MIN);
   shown += (target - shown) * .14; if (target - shown < .002) shown = target;
   setPct(Math.round(shown * 100));
@@ -2211,9 +2016,9 @@ function enter(withSound) {
     if (k < 1) requestAnimationFrame(an); else { introK = 0; intro.remove(); }
   })(a0);
 }
-// "Scroll to descend" plays the descent to the storm
+// "Scroll to descend" scrolls the storm section up
 $('#hdn').addEventListener('click', () => {
-  const y0 = scrollY, y1 = (holdSeg(1).s + .12) * H, a0 = performance.now(), D = RM ? 1 : 2600; let at = y0; SS.on = false;
+  const y0 = scrollY, y1 = (holdSeg(1).s + .12) * H, a0 = performance.now(), D = RM ? 1 : 1500; let at = y0; SS.on = false;
   (function go(now) {
     if (Math.abs(scrollY - at) > 4) return;                                                     // the visitor scrolled: theirs wins
     const k = clamp((now - a0) / D), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; at = Math.round(y0 + (y1 - y0) * e); scrollTo(0, at);
@@ -2226,15 +2031,15 @@ $('#retry').addEventListener('click', () => location.reload());
 async function boot() {
   try {
     const snd = async k => { A.raw[k] = await pull(`/world/s/${k}.${SFX[k]}`, 'buf'); decodeSnd(k); };
-    const film = (async () => { for (const b of BUND) await loadBundle(b); })();                // the whole film, in order, in the background
-    await Promise.race([Promise.all([Promise.all(SND0.map(snd)), gateFrames]), film.then(() => new Promise(() => {}))]);   // a failed film download rejects here
+    const film = (async () => { for (let i = 0; i < 7; i++) await loadStill(i); })();            // the seven pictures, in order, in the background
+    await Promise.race([Promise.all([Promise.all(SND0.map(snd)), gateFrames]), film.then(() => new Promise(() => {}))]);   // a failed picture download rejects here
     gateDone = true;
     $$('img[data-src]').forEach(im => { im.src = im.dataset.src; });
     SND1.forEach(k => snd(k).catch(() => {}));                                                  // a missing later sound never stops the film
     await film;
   } catch (e) { ierr.classList.add('on'); waitEl.textContent = 'Connection dropped. Reload to continue'; console.error(e); }
 }
-window.__lv = { get s() { return { t, tT, lim: tLimit(), total: TOTAL, drawn, curG, bm: bm.size, FW, VW, H, scene: sceneNow, K: Know, step: Object.assign({}, stepNow), fo: Object.assign({}, fo), ready: clipReady.slice(), have: have.slice(), rate: Math.round(filmRate), step: pumpM, blobs: blobs.filter(Boolean).length, anims: anims.size, snd: { on: A.on, state: A.ctx && A.ctx.state, bufs: Object.keys(A.buf).filter(k => A.buf[k] !== 1), music: A.mus } }; }, holds: () => SEG.filter(s => s.h != null).map(s => [s.s, s.e]), pin: v => { pinT = v; } };
+window.__lv = { get s() { return { t, tT, lim: tLimit(), total: TOTAL, drawn, curG, bm: stOk.filter(Boolean).length, FW, VW, H, y: scY.slice(), scene: sceneNow, K: Know, step: Object.assign({}, stepNow), fo: Object.assign({}, fo), ready: stOk.slice(), anims: anims.size, snd: { on: A.on, state: A.ctx && A.ctx.state, bufs: Object.keys(A.buf).filter(k => A.buf[k] !== 1), music: A.mus } }; }, holds: () => SEG.filter(s => s.h != null).map(s => [s.s, s.e]), pin: v => { pinT = v; } };
 try { history.scrollRestoration = 'manual'; } catch (e) {}
 layout();
 addEventListener('resize', layout);
