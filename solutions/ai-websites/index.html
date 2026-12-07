@@ -586,6 +586,8 @@ body.mno .mn{visibility:visible;opacity:1;transition:opacity .32s linear}
 .mn-a:hover .mn-n,.mn-a:focus-visible .mn-n{transform:translateX(clamp(calc(10px*var(--z,1)),1.6vw,calc(30px*var(--z,1))));color:var(--label)}
 .mn-a[aria-current="page"] .mn-n{color:var(--blue)}
 .mn-f{display:flex;flex-wrap:wrap;gap:calc(10px*var(--z,1)) clamp(calc(20px*var(--z,1)),4vw,calc(70px*var(--z,1)));margin:clamp(calc(20px*var(--z,1)),3vh,calc(40px*var(--z,1))) 0 0;color:var(--soft)}
+.mn-f a{border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:calc(5px*var(--z,1))}
+.mn-f a:hover{color:var(--label);border-color:var(--label)}
 
 /* ---------- the page layer ---------- */
 .pg{position:fixed;inset:0;z-index:30;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none;visibility:hidden;opacity:0;transition:opacity .32s linear,visibility 0s .32s}
@@ -726,15 +728,16 @@ body.pgo .scene,body.pgo .hud,body.pgo .fl-g .co,body.pgo .fl-g .ret,body.pgo .f
 .two-f .full{grid-column:1/-1}
 .brief .ef{margin-top:clamp(calc(12px*var(--z,1)),1.2vw,calc(20px*var(--z,1)))}
 .side{position:sticky;top:clamp(calc(96px*var(--z,1)),9vw,calc(150px*var(--z,1)))}
-.sheet h2,.direct h2{margin:0 0 calc(12px*var(--z,1));font:400 clamp(calc(10.5px*var(--z,1)),.78vw,calc(13.5px*var(--z,1)))/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--label)}
+.sheet h2,div.direct h2{margin:0 0 calc(12px*var(--z,1));font:400 clamp(calc(10.5px*var(--z,1)),.78vw,calc(13.5px*var(--z,1)))/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--label)}
 .sheet dl{margin:0}
 .sheet dl>div{display:grid;grid-template-columns:6.4rem minmax(0,1fr);gap:calc(4px*var(--z,1)) calc(14px*var(--z,1));padding:calc(11px*var(--z,1)) 0;border-top:1px solid rgba(255,255,255,.18)}
 .sheet dt{font:400 calc(10.5px*var(--z,1))/1.8 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(226,234,255,.6)}
 .sheet dd{margin:0;font:400 calc(15px*var(--z,1))/1.45 var(--display);overflow-wrap:anywhere;white-space:pre-wrap}
 .sheet dd.e{color:rgba(226,234,255,.42)}
-.direct{margin-top:clamp(calc(28px*var(--z,1)),3vw,calc(50px*var(--z,1)))}
-.direct p{margin:0 0 calc(8px*var(--z,1));font:400 clamp(calc(16px*var(--z,1)),1.25vw,calc(21px*var(--z,1)))/1.4 var(--display)}
-.direct a:hover{color:var(--label)}
+/* div.direct: the page root also has the class "direct" on a visit straight to a page's own address, and these are not meant for it */
+div.direct{margin-top:clamp(calc(28px*var(--z,1)),3vw,calc(50px*var(--z,1)))}
+div.direct p{margin:0 0 calc(8px*var(--z,1));font:400 clamp(calc(16px*var(--z,1)),1.25vw,calc(21px*var(--z,1)))/1.4 var(--display)}
+div.direct a:hover{color:var(--label)}
 .ready h2{margin:0;outline:0}
 .ready .acts{gap:calc(12px*var(--z,1)) calc(16px*var(--z,1))}
 .btn.gh{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
@@ -761,12 +764,14 @@ body.pgo .scene,body.pgo .hud,body.pgo .fl-g .co,body.pgo .fl-g .ret,body.pgo .f
   .mnu i{display:none}
 }
 @media (max-width:767px){
-  .mn{padding-top:calc(96px*var(--z,1))}
+  .mn{padding-top:calc(96px*var(--z,1));padding-bottom:calc(20px*var(--z,1))}
   .mn>nav{margin-top:0}
   .mn-a{grid-template-columns:minmax(0,1fr);gap:calc(4px*var(--z,1));padding:calc(11px*var(--z,1)) 0}
   .mn-n{font-size:clamp(calc(30px*var(--z,1)),11vw,calc(52px*var(--z,1)))}
   .mn-t{text-align:left;font-size:calc(9.5px*var(--z,1))}
-  .mn-f{flex-direction:column;gap:calc(9px*var(--z,1))}
+  .mn-f{gap:calc(8px*var(--z,1)) calc(22px*var(--z,1));margin-top:calc(14px*var(--z,1))}
+  .mn-f::after{content:"";flex-basis:100%;order:1}
+  .mn-f span{order:2}
   .pv-hero{padding-bottom:calc(64px*var(--z,1))}
   .pv-hero::before{background:linear-gradient(0deg,#000 0,rgba(0,0,0,.82) 34%,rgba(0,0,0,.3) 70%,rgba(0,0,0,.5) 100%)}
   .pv-cue{display:none}
@@ -805,7 +810,7 @@ body.pgo .scene,body.pgo .hud,body.pgo .fl-g .co,body.pgo .fl-g .ret,body.pgo .f
 .idea input::placeholder{color:rgba(226,234,255,.5)}
 .pv-h,.cl .h2,.mark{text-wrap:balance}
 .dw-x{right:auto;left:clamp(calc(20px*var(--z,1)),3vw,calc(48px*var(--z,1)))}
-.direct p.clock{margin-top:calc(16px*var(--z,1));font:400 clamp(calc(10.5px*var(--z,1)),.78vw,calc(13px*var(--z,1)))/1.5 var(--mono)}
+div.direct p.clock{margin-top:calc(16px*var(--z,1));font:400 clamp(calc(10.5px*var(--z,1)),.78vw,calc(13px*var(--z,1)))/1.5 var(--mono)}
 /* the link out of a stepped scene sits beside its progress marks, so the panel keeps its height */
 .prow{position:relative;margin:clamp(calc(14px*var(--z,1)),1.4vw,calc(24px*var(--z,1))) 0 0}
 .prow .pips{margin:0}
@@ -943,14 +948,15 @@ body.pgo .scene,body.pgo .hud,body.pgo .fl-g .co,body.pgo .fl-g .ret,body.pgo .f
   .mn{padding-top:calc(72px*var(--z,1))}
   .mn-a{gap:calc(2px*var(--z,1));padding:calc(8px*var(--z,1)) 0}
   .mn-n{font-size:clamp(calc(24px*var(--z,1)),8.6vw,calc(30px*var(--z,1)))}
-  .mn-f{margin-top:calc(14px*var(--z,1));gap:calc(6px*var(--z,1))}
+  .mn-f{margin-top:calc(14px*var(--z,1));gap:calc(6px*var(--z,1)) calc(22px*var(--z,1))}
 }
 @media (max-height:519px){
   .mn{padding-top:calc(62px*var(--z,1));padding-bottom:calc(16px*var(--z,1))}
   .mn-a{grid-template-columns:minmax(0,1fr) auto;gap:calc(24px*var(--z,1));padding:calc(5px*var(--z,1)) 0}
   .mn-n{font-size:clamp(calc(20px*var(--z,1)),7.6vh,calc(34px*var(--z,1)))}
   .mn-t{text-align:right}
-  .mn-f{flex-direction:row;gap:calc(6px*var(--z,1)) calc(26px*var(--z,1));margin-top:calc(12px*var(--z,1))}
+  .mn-f{gap:calc(4px*var(--z,1)) calc(18px*var(--z,1));margin-top:calc(8px*var(--z,1))}
+  .mn-f::after{display:none}
 }
 
 /* a visit straight to a page's own address: the page is in the document already, so no loading intro */
@@ -1014,7 +1020,7 @@ html.direct #cv{transition:opacity .5s linear}
 <!-- ============ menu: the pages, named by their place in the AI world ============ -->
 <div class="mn" id="mn" role="dialog" aria-modal="true" aria-label="Menu">
   <nav aria-label="Pages"><ol id="mnL"></ol></nav>
-  <p class="mn-f mono"><span>business@laveesho.com</span><span>+971 50 394 0721</span><span>Business Bay, Dubai</span></p>
+  <p class="mn-f mono"><a href="/blog">Insights</a><a href="/pricing">Pricing</a><a href="/login">Account</a><a href="/privacy">Privacy policy</a><span>business@laveesho.com</span><span>+971 50 394 0721</span></p>
 </div>
 
 <!-- ============ inner pages: drawn over the place in the film they belong to ============ -->
@@ -1025,7 +1031,7 @@ html.direct #cv{transition:opacity .5s linear}
 <section class="ps two"><div><h2 class="h3x" aria-label="Agreed in writing before we start"><span data-io aria-hidden="true">Agreed in writing before we start</span></h2></div><ul class="ticks"><li>Scope of work</li><li>Timeline</li><li>Number of revisions</li><li>Payment milestones</li><li>Support terms</li></ul></section>
 <section class="ps faq"><h2 class="h2" aria-label="Questions businesses ask"><span data-io aria-hidden="true">Questions businesses ask</span></h2><div><details name="pfaq"><summary>What kinds of websites does Laveesho build?</summary><p>Business and corporate websites, e-commerce stores, landing pages and booking websites, as well as redesigns of existing sites. Any of them can include a chatbot that answers from your own content and AI features such as smart search, product suggestions and guided forms.</p></details><details name="pfaq"><summary>How much does a website cost?</summary><p>It depends on the number of pages, the features and the systems it connects to. We agree the scope with you first, then send a written quote that lists hosting, domains and paid software separately.</p></details><details name="pfaq"><summary>Will a redesign affect my Google rankings?</summary><p>We plan redesigns to keep the pages and web addresses that already bring you visitors, and redirect any page that moves, so the rankings you have earned carry over as far as possible.</p></details><details name="pfaq"><summary>Do you look after the website after launch?</summary><p>Yes. Ongoing maintenance covers updates, backups and fixes after launch. Support terms are agreed in writing before the project starts.</p></details></div></section>
 <section class="ps"><h2 class="h3x" aria-label="Works well with"><span data-io aria-hidden="true">Works well with</span></h2><div class="also"><a href="/solutions/digital-growth" data-snd><strong>Digital Growth</strong><span>Found on search, in AI answers and in the feed.</span></a><a href="/solutions/ai-automation" data-snd><strong>AI Automation</strong><span>Repetitive work handled, with people in control.</span></a></div></section>
-<section class="cl"><h2 class="h2" aria-label="Have an idea? Let’s build it."><span data-io aria-hidden="true">Have an idea? Let’s build it.</span></h2><p class="lead" data-ios>Tell us what you want to change. We will reply with questions, a direction and the next step.</p><form class="idea" data-idea><label class="sr" for="idea">What would you like to build?</label><input id="idea" name="idea" type="text" autocomplete="off" placeholder="An app for our field team"><button class="btn" type="submit" data-snd>Start a Project</button></form><p class="alt">Prefer to message? <a href="https://wa.me/971503940721?text=Hello%20Laveesho%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">Chat on WhatsApp</a></p></section><footer class="ft"><nav class="ft-n mono" aria-label="Pages"><a href="#" data-home data-snd>Home</a><a href="/solutions" data-r="solutions" data-snd>Solutions</a><a href="/industries" data-r="industries" data-snd>Industries</a><a href="/work" data-r="work" data-snd>Work</a><a href="/about" data-r="about" data-snd>About</a><a href="/contact" data-r="contact" data-snd>Contact</a></nav><img src="/world/logo.webp" width="540" height="123" alt="Laveesho"><p class="mono"><a href="mailto:business@laveesho.com">business@laveesho.com</a><br><a href="tel:+971503940721">+971 50 394 0721</a></p><p class="mono">The Citadel Tower, Marasi Drive<br>Business Bay, Dubai, UAE</p><p class="mono"><a href="/blog">Insights</a><br><a href="/pricing">Pricing</a><br><a href="/privacy">Privacy policy</a><br><a href="https://www.instagram.com/laveesho.digital/" target="_blank" rel="noopener me">Instagram</a></p><p class="mono">© 2026 Laveesho L.L.C-FZ</p></footer></div></main></div>
+<section class="cl"><h2 class="h2" aria-label="Have an idea? Let’s build it."><span data-io aria-hidden="true">Have an idea? Let’s build it.</span></h2><p class="lead" data-ios>Tell us what you want to change. We will reply with questions, a direction and the next step.</p><form class="idea" data-idea><label class="sr" for="idea">What would you like to build?</label><input id="idea" name="idea" type="text" autocomplete="off" placeholder="An app for our field team"><button class="btn" type="submit" data-snd>Start a Project</button></form><p class="alt">Prefer to message? <a href="https://wa.me/971503940721?text=Hello%20Laveesho%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener">Chat on WhatsApp</a></p></section><footer class="ft"><nav class="ft-n mono" aria-label="Pages"><a href="#" data-home data-snd>Home</a><a href="/solutions" data-r="solutions" data-snd>Solutions</a><a href="/industries" data-r="industries" data-snd>Industries</a><a href="/work" data-r="work" data-snd>Work</a><a href="/about" data-r="about" data-snd>About</a><a href="/contact" data-r="contact" data-snd>Contact</a></nav><img src="/world/logo.webp" width="540" height="123" alt="Laveesho"><p class="mono"><a href="mailto:business@laveesho.com">business@laveesho.com</a><br><a href="tel:+971503940721">+971 50 394 0721</a></p><p class="mono">The Citadel Tower, Marasi Drive<br>Business Bay, Dubai, UAE</p><p class="mono"><a href="/blog">Insights</a><br><a href="/pricing">Pricing</a><br><a href="/login">Account</a><br><a href="/privacy">Privacy policy</a><br><a href="https://www.instagram.com/laveesho.digital/" target="_blank" rel="noopener me">Instagram</a></p><p class="mono">© 2026 Laveesho L.L.C-FZ</p></footer></div></main></div>
 <div class="pvw" id="pvw" aria-hidden="true"></div>
 <div class="dw" id="dw" role="dialog" aria-modal="true" aria-labelledby="dwH" hidden>
   <button class="dw-x mono" id="dwX" type="button" data-snd>Close</button>
@@ -1152,7 +1158,7 @@ html.direct #cv{transition:opacity .5s linear}
     <img src="/world/logo.webp" width="540" height="123" alt="Laveesho">
     <p class="mono"><a href="mailto:business@laveesho.com">business@laveesho.com</a><br><a href="tel:+971503940721">+971 50 394 0721</a></p>
     <p class="mono">The Citadel Tower, Marasi Drive<br>Business Bay, Dubai, UAE</p>
-    <p class="mono"><a href="/blog">Insights</a><br><a href="/pricing">Pricing</a><br><a href="/privacy">Privacy policy</a><br><a href="https://www.instagram.com/laveesho.digital/" target="_blank" rel="noopener me">Instagram</a></p><p class="mono">© 2026 Laveesho L.L.C-FZ</p>
+    <p class="mono"><a href="/blog">Insights</a><br><a href="/pricing">Pricing</a><br><a href="/login">Account</a><br><a href="/privacy">Privacy policy</a><br><a href="https://www.instagram.com/laveesho.digital/" target="_blank" rel="noopener me">Instagram</a></p><p class="mono">© 2026 Laveesho L.L.C-FZ</p>
   </footer>
 </div>
 
@@ -2276,7 +2282,7 @@ const place = i => `<span>// ${pad2(i + 1)}_${SCENES[i][0].toUpperCase()}</span>
 const hero = (k, h1, lead, acts = '', cls = '') => `<header class="pv-hero ${cls}"><div class="pv-copy"><p class="pv-k mono">${k}</p>${hd('h1', 'ttl pv-h', h1, 240)}${sp('lead', lead, 760)}${acts}</div><p class="pv-cue mono" aria-hidden="true">Scroll</p></header>`;
 const closing = (h = 'Have an idea? Let’s build it.', p = 'Tell us what you want to change. We will reply with questions, a direction and the next step.') => `<section class="cl">${hd('h2', 'h2', h)}${sp('lead', p)}<form class="idea" data-idea><label class="sr" for="idea">What would you like to build?</label><input id="idea" name="idea" type="text" autocomplete="off" placeholder="An app for our field team"><button class="btn" type="submit" data-snd>Start a Project</button></form><p class="alt">Prefer to message? <a href="${waL('Hello Laveesho, I would like to discuss a project.')}" target="_blank" rel="noopener">Chat on WhatsApp</a></p></section>`;
 const NAV = [['solutions', 'Solutions'], ['industries', 'Industries'], ['work', 'Work'], ['about', 'About'], ['contact', 'Contact']];
-const foot = () => `<footer class="ft"><nav class="ft-n mono" aria-label="Pages"><a href="#" data-home data-snd>Home</a>${NAV.map(([r, n]) => `<a href="#${r}" data-r="${r}" data-snd>${n}</a>`).join('')}</nav><img src="/world/logo.webp" width="540" height="123" alt="Laveesho"><p class="mono"><a href="mailto:business@laveesho.com">business@laveesho.com</a><br><a href="tel:+971503940721">+971 50 394 0721</a></p><p class="mono">The Citadel Tower, Marasi Drive<br>Business Bay, Dubai, UAE</p><p class="mono"><a href="/blog">Insights</a><br><a href="/pricing">Pricing</a><br><a href="/privacy">Privacy policy</a><br><a href="https://www.instagram.com/laveesho.digital/" target="_blank" rel="noopener me">Instagram</a></p><p class="mono">© 2026 Laveesho L.L.C-FZ</p></footer>`;
+const foot = () => `<footer class="ft"><nav class="ft-n mono" aria-label="Pages"><a href="#" data-home data-snd>Home</a>${NAV.map(([r, n]) => `<a href="#${r}" data-r="${r}" data-snd>${n}</a>`).join('')}</nav><img src="/world/logo.webp" width="540" height="123" alt="Laveesho"><p class="mono"><a href="mailto:business@laveesho.com">business@laveesho.com</a><br><a href="tel:+971503940721">+971 50 394 0721</a></p><p class="mono">The Citadel Tower, Marasi Drive<br>Business Bay, Dubai, UAE</p><p class="mono"><a href="/blog">Insights</a><br><a href="/pricing">Pricing</a><br><a href="/login">Account</a><br><a href="/privacy">Privacy policy</a><br><a href="https://www.instagram.com/laveesho.digital/" target="_blank" rel="noopener me">Instagram</a></p><p class="mono">© 2026 Laveesho L.L.C-FZ</p></footer>`;
 const woPane = x => `<li class="wo-p${x.tall ? ' tall' : ''}"><button type="button" data-id="${x.id}" tabindex="-1" aria-label="${esc(x.n)}: ${esc(x.kind)}" data-snd><img data-src="${x.img}" alt="" decoding="async"></button></li>`;
 const row = x => `<li data-s="${x.s}"><button class="wr" type="button" data-open="${x.id}" data-snd><img class="wr-i" src="${x.img}" alt="" loading="lazy" decoding="async"><span class="wr-n">${esc(x.n)}</span><span class="wr-k">${esc(x.kind)}</span><span class="wr-b mono"><span class="badge">${x.badge}</span></span></button></li>`;
 const faqs = list => `<section class="ps faq">${hd('h2', 'h2', 'Questions businesses ask')}<div>${list.map(([q, a]) => `<details name="pfaq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div></section>`;
@@ -2624,6 +2630,7 @@ function closeMenu(refocus) {
   document.body.classList.remove('mno'); mnB.setAttribute('aria-expanded', 'false'); mnLab.textContent = 'Menu'; syncInert();
   if (refocus) mnB.focus({ preventScroll: true });
 }
+addEventListener('pageshow', e => { if (e.persisted) closeMenu(); });                  // back from a page outside the journey: never return to an open menu
 syncInert();
 mnB.addEventListener('click', () => { if (menuOpen) closeMenu(true); else openMenu(); });
 addEventListener('keydown', e => {
