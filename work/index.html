@@ -477,7 +477,7 @@ body.pgo .fl-g .eye{visibility:hidden}
 #intro.open>.ihp{opacity:1;filter:none;transition-delay:1.5s}
 #intro.out::after{opacity:0}
 #intro.out .iti>:not(.igo),#intro.out>.ihp{opacity:0;filter:blur(calc(16px*var(--z,1)));transform:scale(1.035);transition:opacity .9s linear,filter .9s linear,transform 1.2s var(--ease);transition-delay:0s}
-#intro.out .ilg{opacity:0}
+#intro.out .ilg{opacity:0;transition:transform 1.3s cubic-bezier(.7,0,.2,1) .3s,opacity .35s linear 1.65s}
 @media (max-width:767px){.ih{font-size:clamp(calc(30px*var(--z,1)),10.6vw,calc(64px*var(--z,1)))}.isub{letter-spacing:.09em;max-width:34ch}}
 @media (max-height:519px){.iti{transform:translateY(-50%)}.ih{font-size:min(6.6vw,14.5vh)}.isub{margin-top:calc(8px*var(--z,1));max-width:none}.iti .igo{flex-direction:row;gap:calc(26px*var(--z,1));margin-top:calc(14px*var(--z,1));min-height:0}.ibt{padding:calc(13px*var(--z,1)) calc(26px*var(--z,1))}#intro>.ihp svg{display:none}#intro>.ihp{bottom:calc(10px*var(--z,1))}.ibt:focus-visible{outline-offset:calc(10px*var(--z,1))}.ibt:focus-visible::before{inset:calc(-8px*var(--z,1))}}
 @media (prefers-reduced-motion:reduce){.ish,.ilg,.iti>:not(.igo),#intro>.ihp,#intro::after{transition-duration:.01s!important;transition-delay:0s!important}#intro>.isl{animation:none!important}}
@@ -528,6 +528,29 @@ body.pgo .fl-g .eye{visibility:hidden}
 @keyframes lkRp{0%{opacity:.95;transform:rotate(45deg) scale(.5)}100%{opacity:0;transform:rotate(45deg) scale(8)}}
 .kcm .scene[data-s="1"] .say{text-shadow:0 1px calc(22px*var(--z,1)) rgba(0,0,0,.85),0 0 calc(4px*var(--z,1)) rgba(0,0,0,.6)}
 @media (prefers-reduced-motion:reduce){.lk.hit .lk-gd canvas{animation:none;opacity:.85;-webkit-clip-path:none;clip-path:none}.lk.hit .lk-rp{animation:none}}
+
+/* ---------- hero: the layout the title screen had (Build 22). The title screen itself is gone: the loader opens onto this ---------- */
+.scene.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 72% 62% at 50% 50%,rgba(0,0,0,.56),rgba(0,0,0,.36) 62%,rgba(0,0,0,.26))}
+.hx{position:absolute;left:0;right:0;top:50%;transform:translateY(-53%);padding:0 var(--pad);text-align:center}
+.hx>*,.hsnd{opacity:0;filter:blur(calc(14px*var(--z,1)));transition:opacity .45s linear,filter .45s linear,transform .6s var(--ease)}
+.hx>*{transform:translateY(calc(16px*var(--z,1)))}
+.scene.on .hx>*,.scene.on .hsnd{opacity:1;filter:none;transform:none;transition:opacity 1s linear,filter 1.1s cubic-bezier(.2,.7,.2,1),transform 1.3s var(--ease),color .25s}
+.scene.on .hh{transition-delay:.1s}.scene.on .hsub{transition-delay:.25s}.scene.on .hgo{transition-delay:.4s}.scene.on .hsnd{transition-delay:.55s}
+body.boot .scene.on .hh{transition-delay:.8s}body.boot .scene.on .hsub{transition-delay:1s}body.boot .scene.on .hgo{transition-delay:1.25s}body.boot .scene.on .hsnd{transition-delay:1.5s}
+body.boot .bar{transition:opacity .4s linear 1.7s}
+.hh{margin:0;font:300 clamp(calc(38px*var(--z,1)),7.5vw,calc(136px*var(--z,1)))/1 var(--display);letter-spacing:-.012em;text-transform:uppercase;color:#fff}
+.hh span{display:block}
+.hsub{margin:clamp(calc(16px*var(--z,1)),3.4vh,calc(34px*var(--z,1))) auto 0;max-width:min(96ch,100%);font:400 clamp(calc(10.5px*var(--z,1)),1.08vw,calc(14px*var(--z,1)))/1.6 var(--display);letter-spacing:.12em;text-transform:uppercase;color:rgba(196,206,224,.88);text-wrap:balance}
+.hgo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(14px*var(--z,1));margin:clamp(calc(22px*var(--z,1)),5.2vh,calc(50px*var(--z,1))) 0 0}
+.hgo>*{pointer-events:auto}
+.hgo .ibt{display:inline-block}
+.hgo .txt{font-size:calc(11px*var(--z,1));color:rgba(226,232,244,.86);cursor:pointer}
+.hsnd{position:absolute;left:0;right:0;bottom:clamp(calc(16px*var(--z,1)),4.6vh,calc(42px*var(--z,1)));width:max-content;margin:0 auto;padding:calc(6px*var(--z,1)) calc(10px*var(--z,1));display:flex;flex-direction:column;align-items:center;gap:calc(10px*var(--z,1));font:400 clamp(calc(10.5px*var(--z,1)),1.02vw,calc(13.5px*var(--z,1)))/1.4 var(--display);letter-spacing:.12em;text-transform:uppercase;color:rgba(196,206,224,.84);pointer-events:auto;cursor:pointer}
+.hsnd:hover,.hsnd[aria-pressed="true"]{color:#fff}
+.hsnd[aria-pressed="true"] svg{color:var(--blue)}
+@media (max-width:767px){.hh{font-size:clamp(calc(30px*var(--z,1)),10.6vw,calc(64px*var(--z,1)))}.hsub{letter-spacing:.09em;max-width:34ch}.hsnd{bottom:clamp(calc(54px*var(--z,1)),8.5vh,calc(76px*var(--z,1)))}}
+@media (max-height:519px){.hx{transform:translateY(-50%)}.hh{font-size:min(6.6vw,14.5vh)}.hsub{margin-top:calc(8px*var(--z,1));max-width:none}.hgo{flex-direction:row;gap:calc(26px*var(--z,1));margin-top:calc(14px*var(--z,1))}.hgo .ibt{padding:calc(13px*var(--z,1)) calc(26px*var(--z,1))}.hsnd svg{display:none}.hsnd{bottom:calc(26px*var(--z,1))}}
+@media (prefers-reduced-motion:reduce){.hx>*,.hsnd{transition-duration:.01s!important;transition-delay:0s!important}}
 
 /* ================= top bar, menu and inner pages ================= */
 #intro{z-index:70}
@@ -935,8 +958,16 @@ html.dbg .cam{background:var(--dbg) center/cover no-repeat}
 html.dwait #cv{opacity:0}
 html.direct #cv{transition:opacity .5s linear}
 
+/* touch screens: the pinned filter bar sits over a wall that scrolls under the finger. No blur-behind on its pills (it flickers over moving tiles on iPhones)
+   and no layer per column, since the columns are not moved there (WK_STILL in src/app3.js) */
+@media (hover:none) and (pointer:coarse){
+  .wk-bar .flt button{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(0,0,0,.88)}
+  .wk-bar .flt button[aria-pressed="true"]{background:#fff}
+  .wk-col{will-change:auto}
+}
+
 </style>
-<noscript><style>#intro{display:none}html.lock{overflow:auto}#journey{height:auto}.scene[data-s="0"]{visibility:visible;opacity:1}.scene[data-s="0"] .rise{transform:none;opacity:1}</style></noscript>
+<noscript><style>#intro{display:none}html.lock{overflow:auto}#journey{height:auto}.scene[data-s="0"]{visibility:visible;opacity:1}.scene[data-s="0"] .hx>*,.scene[data-s="0"] .hsnd{transform:none;opacity:1;filter:none}</style></noscript>
 </head>
 <body class="pgo">
 <script>document.documentElement.classList.add('lock')</script>
@@ -969,15 +1000,6 @@ html.direct #cv{transition:opacity .5s linear}
 9</b></span><span>%</span></p>
     <p class="ierr mono" id="ierr" role="alert">Connection dropped. <button class="txt" id="retry" type="button">Try again</button></p>
   </div>
-  <div class="iti" id="iti">
-    <p class="ih" role="heading" aria-level="2"><span>Build smarter.</span><span>Grow beyond.</span></p>
-    <p class="isub">AI, technology and human creativity, combined to solve business challenges.</p>
-    <div class="igo" id="igo">
-      <button class="ibt" id="enter" type="button" data-snd>Enter with sound</button>
-      <button class="txt mono" id="enterq" type="button" data-snd>Enter without sound</button>
-    </div>
-  </div>
-  <p class="ihp" id="ihp"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M5.5 19v-3.2a10.5 10.5 0 0 1 21 0V19"/><rect x="4" y="18" width="5.6" height="9" rx="2.4"/><rect x="22.4" y="18" width="5.6" height="9" rx="2.4"/></svg><span>Best with headphones</span></p>
 </div>
 <!-- ============ top bar: stays on every page ============ -->
 <div class="bar" id="bar">
@@ -1026,11 +1048,13 @@ html.direct #cv{transition:opacity .5s linear}
     <div class="scrim-v"></div>
     <div class="lk" id="lk" aria-hidden="true"><canvas class="lk-g" id="lkG" width="240" height="136"></canvas><i class="lk-gr" id="lkGr"></i><i class="lk-sc" id="lkSc"><b></b></i><svg class="lk-f" id="lkF"><g class="cr" transform="translate(1.7 0)"><path class="f1" pathLength="1" fill="none"/><path class="f2" fill="none"/><path class="f3" fill="none"/><path class="f4" fill="none"/><path class="f5"/></g><g class="cb" transform="translate(-1.7 0)"><path class="f1" pathLength="1" fill="none"/><path class="f2" fill="none"/><path class="f3" fill="none"/><path class="f4" fill="none"/><path class="f5"/></g><g><path class="f1" pathLength="1" fill="none"/><path class="f2" fill="none"/><path class="f3" fill="none"/><path class="f4" fill="none"/><path class="f5"/></g></svg><p class="lk-t" id="lkT">The Surface</p><p class="lk-c mono" id="lkC">Locked on   03 / 07</p></div>
 
-    <section class="scene" data-s="0" aria-labelledby="h0">
-      <div class="copy">
-        <h1 class="ttl" id="h0" aria-label="The Future of Your Business Starts Here."><span class="ln" data-dx aria-hidden="true">The Future of</span> <span class="ln" data-dx aria-hidden="true">Your Business</span> <span class="ln" data-dx aria-hidden="true">Starts Here.</span></h1>
-        <p class="acts rise"><a class="btn" href="#enquiry" data-go="enq" data-snd>Start a Project</a><span class="cue">Scroll to descend <i></i></span></p>
+    <section class="scene hero" data-s="0" aria-labelledby="h0">
+      <div class="hx">
+        <h1 class="hh" id="h0"><span>Build smarter.</span> <span>Grow beyond.</span></h1>
+        <p class="hsub">AI, technology and human creativity, combined to solve business challenges.</p>
+        <p class="hgo"><a class="ibt" href="#enquiry" data-go="enq" data-snd>Start a Project</a><button class="txt mono" id="hdn" type="button" data-snd>Scroll to descend</button></p>
       </div>
+      <button class="hsnd" id="hsnd" type="button" aria-pressed="false" data-snd><svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><path d="M5.5 19v-3.2a10.5 10.5 0 0 1 21 0V19"/><rect x="4" y="18" width="5.6" height="9" rx="2.4"/><rect x="22.4" y="18" width="5.6" height="9" rx="2.4"/></svg><span id="hsndT">Turn sound on</span></button>
     </section>
 
     <section class="scene" data-s="1" aria-label="What we do">
@@ -1417,7 +1441,7 @@ const SFX = { music: 'mp3', orbit: 'mp3', storm: 'mp3', surface: 'mp3', nodes: '
 const SCN = ['orbit', 'storm', 'surface', 'nodes', 'agents', 'core', 'chip'];
 const MUS = .55;
 const A = { ctx: null, raw: {}, buf: {}, on: false, master: null, mg: null, scn: null, mus: false };
-const sndBtn = $('#snd'), sndS = $('#sndS');
+const sndBtn = $('#snd'), sndS = $('#sndS'), hsnd = $('#hsnd'), hsndT = $('#hsndT');
 function audioInit() {
   if (A.ctx) return;
   const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
@@ -1457,6 +1481,7 @@ function setSound(on) {
     const now = A.ctx.currentTime; A.master.gain.cancelScheduledValues(now); A.master.gain.setTargetAtTime(on ? 1 : 0, now, on ? .5 : .12);
   }
   sndBtn.setAttribute('aria-pressed', on ? 'true' : 'false'); sndS.textContent = on ? 'on' : 'off';
+  hsnd.setAttribute('aria-pressed', on ? 'true' : 'false'); hsndT.textContent = on ? 'Sound on' : 'Turn sound on';
 }
 function play(k, vol = .4, rate = 1, len = 0) {
   if (!A.on || !A.ctx) return null; const b = A.buf[k]; if (!b || b === 1) return null;
@@ -1474,6 +1499,7 @@ function sceneSound(i) {
 let scrT = 0;
 function scr(v = .13, len = .8) { const n = performance.now(); if (n - scrT < 380) return; scrT = n; play('scramble', v, .94 + Math.random() * .14, len); }
 sndBtn.addEventListener('click', () => { setSound(!A.on); play('click', .5); });
+hsnd.addEventListener('click', () => { setSound(!A.on); play('click', .5); if (A.on) play('enter', .6); });   // a browser only lets sound start from a click, so the hero offers one
 document.addEventListener('visibilitychange', () => { if (!A.ctx) return; const p = document.hidden ? A.ctx.suspend() : (A.on ? A.ctx.resume() : null); if (p && p.catch) p.catch(() => {}); });
 let lastHover = 0;
 document.addEventListener('pointerover', e => { const t = e.target.closest && e.target.closest('[data-snd],summary'); if (!t || t.contains(e.relatedTarget)) return; const n = performance.now(); if (n - lastHover > 90) { lastHover = n; play('hover', .4); } });
@@ -1827,7 +1853,9 @@ function ssScroller(e) {
   return cur ? pg : document.documentElement.classList.contains('lock') ? null : window;
 }
 function ssTick(now) {
-  const dt = Math.min(64, now - SS.last); SS.last = now;
+  // a frame's time stamp can be a few ms EARLIER than the wheel event that asked for it; a negative step moved the target the wrong way, which the
+  // next frame read as "someone else scrolled" and dropped the whole wheel step (the first notch of a mouse wheel was swallowed now and then)
+  const dt = Math.max(0, Math.min(64, now - SS.last)); SS.last = Math.max(SS.last, now);
   const el = SS.el, at = el === window ? scrollY : el.scrollTop;
   if (Math.abs(at - SS.y) > 3) { SS.on = false; return; }                                     // keys, a link or the scrollbar moved the page: let go
   SS.y += (SS.to - SS.y) * (1 - Math.pow(.9, dt / 16.67));
@@ -2107,7 +2135,7 @@ form.addEventListener('submit', e => {
 $('#enqEdit').addEventListener('click', () => { done.hidden = true; form.hidden = false; $('#e-name').focus(); });
 
 /* ---------- intro ---------- */
-const inum = $('#inum'), igo = $('#igo'), ierr = $('#ierr'), ild = $('#ild'), ilgF = $('#ilgF'), ilgS = $('#ilgS'), rolls = $$('#inum .rl b');
+const inum = $('#inum'), ierr = $('#ierr'), ild = $('#ild'), ilgF = $('#ilgF'), ilgS = $('#ilgS'), rolls = $$('#inum .rl b');
 let pctNow = -1;
 function setPct(p) {
   if (p === pctNow) return; pctNow = p; inum.setAttribute('aria-valuenow', p);
@@ -2137,11 +2165,12 @@ function ilgPlace() {
   const ra = ilg.getBoundingClientRect(), rb = b.getBoundingClientRect(); if (!ra.width || !rb.width) return;
   ilg.style.transform = `translate(${(rb.left + rb.width / 2 - ra.left - ra.width / 2).toFixed(1)}px,${(rb.top + rb.height / 2 - ra.top - ra.height / 2).toFixed(1)}px) scale(${(rb.height / ra.height).toFixed(4)})`;
 }
-// loading is done and the first frame is on the canvas: a line of light crosses the logo, the black opens along it onto the planet, the words arrive
+// loading is done and the first frame is on the canvas: a line of light crosses the logo, the black opens along it onto the planet and the hero (there is no title screen to click through)
 function introOpen() {
   const r = ilg.getBoundingClientRect(); intro.style.setProperty('--sy', (r.top + r.height / 2).toFixed(1) + 'px'); void intro.offsetWidth;
   ild.classList.add('rdy'); intro.classList.add('open'); ilgPlace();
-  setTimeout(() => { if (entered) return; igo.classList.add('on'); const eb = $('#enter'); if (eb) eb.focus({ preventScroll: true }); }, RM ? 0 : 1250);
+  document.body.classList.add('boot'); setTimeout(() => document.body.classList.remove('boot'), 3200);   // boot: the hero's words wait for the black to open, the bar for the logo to land
+  enter(false);
 }
 addEventListener('resize', () => { if (ready && !entered && intro.isConnected) ilgPlace(); });
 function enter(withSound) {
@@ -2149,7 +2178,7 @@ function enter(withSound) {
   try { sessionStorage.setItem('lv-world', '1'); } catch (e) {}
   if (withSound) { setSound(true); setTimeout(() => { play('click', .5); play('enter', .6); }, 60); }
   document.documentElement.classList.remove('lock'); scrollTo(0, 0); layout();
-  document.body.classList.add('live'); igo.classList.remove('on'); intro.style.pointerEvents = 'none'; intro.classList.add('out');   // the words blur away, the shade lifts, the hero's own words come in under them
+  document.body.classList.add('live'); intro.style.pointerEvents = 'none'; intro.classList.add('out');
   if (RM) { introK = 0; setTimeout(() => intro.remove(), 600); return; }
   const a0 = performance.now(), D = 2100;
   (function an(now) {
@@ -2157,8 +2186,15 @@ function enter(withSound) {
     if (k < 1) requestAnimationFrame(an); else { introK = 0; intro.remove(); }
   })(a0);
 }
-$('#enter').addEventListener('click', () => enter(true));
-$('#enterq').addEventListener('click', () => enter(false));
+// "Scroll to descend" plays the descent to the storm
+$('#hdn').addEventListener('click', () => {
+  const y0 = scrollY, y1 = (holdSeg(1).s + .12) * H, a0 = performance.now(), D = RM ? 1 : 2600; let at = y0; SS.on = false;
+  (function go(now) {
+    if (Math.abs(scrollY - at) > 4) return;                                                     // the visitor scrolled: theirs wins
+    const k = clamp((now - a0) / D), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; at = Math.round(y0 + (y1 - y0) * e); scrollTo(0, at);
+    if (k < 1) requestAnimationFrame(go);
+  })(a0);
+});
 $('#retry').addEventListener('click', () => location.reload());
 
 /* ---------- boot ---------- */
@@ -2296,6 +2332,9 @@ const VIDS = new Set(['w1', 'w2', 'w3', 'w4', 'w5', 'w6', 'watch', 'creative', '
 function vidOf(x) { const k = x.img.replace(/^.*\/|\.webp$/g, ''); return VIDS.has(k) ? `/world/v/${k}.mp4` : ''; }
 const WK_K = [0, -.1, .07, -.05, .04];                    // how far each column runs ahead of (-) or behind (+) the scroll
 const ww = { on: false, cols: [], tiles: [], f: '', nc: 0, y: 0, v: 0, raf: 0 };
+// On a touch screen the page scrolls under the finger ahead of any script, so columns moved by script each frame run a frame late and the wall
+// shivers (seen on iPhones, with the pinned filter bar over it). There the columns keep still and only the pictures drift inside their frames.
+const WK_STILL = RM || matchMedia('(hover:none) and (pointer:coarse)').matches;
 const wwTile = x => { const v = vidOf(x); return `<button class="wt${x.tall ? ' tall' : ''}" type="button" data-open="${x.id}" data-snd aria-label="${esc(x.n)}: ${esc(x.kind)}"><span class="wt-f"><span class="wt-m">${v ? `<video muted loop playsinline preload="none" poster="${x.img}" data-src="${v}"></video>` : `<img src="${x.img}" alt="" loading="lazy" decoding="async">`}</span>${v ? '<i class="wt-p"></i>' : ''}</span><span class="wt-t"><span class="wt-n">${esc(x.n)}</span><span class="wt-k mono">${esc(x.kind)}</span></span></button>`; };
 const wwCols = () => { const w = pg.clientWidth; return w < 768 ? 2 : w < 1200 ? 3 : w < 1900 ? 4 : 5; };
 function wwInit() {
@@ -2319,7 +2358,7 @@ function wwMeasure() {
   ww.W = pg.clientWidth; ww.H = pg.clientHeight; ww.wall.style.paddingBottom = '0px';
   const wr = ww.wall.getBoundingClientRect(); ww.top = wr.top + pg.scrollTop;
   for (const o of ww.tiles) { const r = o.el.getBoundingClientRect(); o.top = r.top - wr.top - ww.cols[o.c].y; o.h = r.height; o.x = r.left; o.w = r.width; }
-  ww.wall.style.paddingBottom = RM ? '0px' : Math.round(wr.height * .075) + 'px';              // room for the column that runs behind
+  ww.wall.style.paddingBottom = WK_STILL ? '0px' : Math.round(wr.height * .075) + 'px';              // room for the column that runs behind
   ww.still = false;
 }
 function wwTick() {
@@ -2329,8 +2368,8 @@ function wwTick() {
   const y = pg.scrollTop, dy = y - ww.y; ww.y = y; ww.v += (dy - ww.v) * .12;
   const st = y > ww.top - 150; if (st !== ww.stuck) { ww.stuck = st; ww.bar.classList.toggle('on', st); }   // once the bar is pinned, a soft shade keeps it readable over the tiles
   if (!dy && Math.abs(ww.v) < .03) { if (ww.still) return; ww.still = true; ww.v = 0; } else ww.still = false;
-  const rel = y - ww.top + ww.H * .5, sk = RM ? 0 : clamp(ww.v * .04, -1.7, 1.7);              // the wall leans a little with the speed of the scroll
-  ww.cols.forEach((c, i) => { c.y = RM ? 0 : rel * WK_K[i % 5]; c.el.style.transform = `translate3d(0,${c.y.toFixed(1)}px,0) skewY(${(sk * (1 - .22 * (i % 3))).toFixed(3)}deg)`; });
+  const rel = y - ww.top + ww.H * .5, sk = WK_STILL ? 0 : clamp(ww.v * .04, -1.7, 1.7);              // the wall leans a little with the speed of the scroll
+  if (!WK_STILL) ww.cols.forEach((c, i) => { c.y = rel * WK_K[i % 5]; c.el.style.transform = `translate3d(0,${c.y.toFixed(1)}px,0) skewY(${(sk * (1 - .22 * (i % 3))).toFixed(3)}deg)`; });
   for (const o of ww.tiles) {
     const ty = ww.top + o.top + ww.cols[o.c].y - y, vis = ty + o.h > -ww.H * .2 && ty < ww.H * 1.2;
     if (vis !== o.on) {                                                                        // a film plays for as long as it is on screen
